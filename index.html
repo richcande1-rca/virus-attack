@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Virus Attack! — v0.8.1</title>
+<title>Virus Attack! — v0.9</title>
 <style>
 :root{color-scheme:dark;--bg:#080d0a;--panel:#101a14;--line:#43584a;--ink:#c1d0b0;--dim:#82947f;--amber:#d7a358;--red:#d77754;font-family:"Courier New",monospace}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at center,#17241a,var(--bg) 66%);color:var(--ink);min-height:100svh}button{font:inherit;color:inherit;cursor:pointer;background:#142019;border:1px solid var(--line);border-radius:3px}button:hover:not(:disabled),button:focus-visible{border-color:var(--ink);background:#25382a;outline:none}button:disabled{opacity:.4;cursor:default}button:active:not(:disabled){transform:translateY(1px)}.shell{max-width:1500px;padding:18px;margin:auto}.top{display:flex;gap:24px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 3px 16px}.brand{letter-spacing:.11em;font-size:clamp(17px,2.4vw,30px);font-weight:700;white-space:nowrap}.version{font-size:10px;color:var(--dim);font-weight:400;letter-spacing:normal}.stat{flex:1;max-width:250px;min-width:85px}.statline{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.08em;white-space:nowrap}.track{height:7px;margin-top:7px;border:1px solid var(--line);background:#080d0a}.fill{height:100%;width:100%;background:#a8c19c;transition:width .2s}#infectionBar{background:var(--amber);width:0}.number{font-size:23px;letter-spacing:.05em}.top button{padding:8px 10px;font-size:12px}.board{display:grid;grid-template-columns:minmax(222px,25%) minmax(0,1fr);gap:12px;margin-top:12px}.panel{border:1px solid var(--line);background:linear-gradient(135deg,#121e16,#080e0a);border-radius:5px;overflow:hidden;position:relative}.panelhead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;color:var(--dim)}.panelhead strong{color:var(--ink);font-size:13px;font-weight:normal}.bodymap{display:block;width:100%;height:auto;max-width:252px;margin:0 auto;aspect-ratio:248/430;cursor:pointer}.region-list{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;padding:8px 10px 12px}.region{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 8px;font-size:11px;letter-spacing:.04em}.region .dot{width:7px;height:7px;background:#708d6c;border-radius:50%;flex:none}.region .count{margin-left:auto;color:var(--dim)}.region.active{border-color:#b5c7a3;background:#253429}.region.hot .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}.region.hot .count{color:var(--amber)}.scope{display:flex;flex-direction:column}.scopehead{color:var(--ink)}.scopehead #localCount{color:var(--amber);font-size:11px}.field{position:relative;flex:1;min-height:300px;overflow:hidden;background:#070c09;display:flex;align-items:center;justify-content:center}.field:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.11) 3px 4px);opacity:.7}.field canvas{width:100%;height:auto;aspect-ratio:900/560;display:block;cursor:crosshair;touch-action:none}.overlay{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;background:rgba(5,10,7,.74);padding:18px}.overlay[hidden]{display:none}.overlay h1{font-size:clamp(19px,3vw,34px);letter-spacing:.12em;margin:0 0 9px}.overlay p{max-width:440px;line-height:1.6;color:#a5b59b;font-size:13px;margin:0 auto 20px}.overlay button{padding:12px 20px;border:1px solid #a0b78c;letter-spacing:.15em;justify-self:center}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-top:1px solid var(--line)}.power{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;text-align:left;padding:10px 8px;min-width:0}.power .symbol{font-size:23px;opacity:.85}.power .name{display:block;font-size:12px;letter-spacing:.08em}.power small{display:block;font-size:10px;color:var(--dim);margin-top:4px}.power.ready{border-color:#849b73}.status{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--dim);padding:12px 0;line-height:1.5}.status strong{font-weight:normal;color:var(--ink)}.alert{color:var(--amber)!important}.help{font-size:11px;color:var(--dim);line-height:1.5}
@@ -88,7 +88,7 @@ body{background:radial-gradient(ellipse at 50% 35%,#1a2317 0%,#080d08 72%)}
 <body>
 <main class="shell">
 <header class="top">
-<div class="brand">VIRUS ATTACK! <span class="version">v0.8.1<span class="leveltag" id="levelPhone"></span></span></div>
+<div class="brand">VIRUS ATTACK! <span class="version">v0.9<span class="leveltag" id="levelPhone"></span></span></div>
 <div class="stat"><div class="statline"><span>HEALTH</span><strong id="health">100%</strong></div><div class="track"><div class="fill" id="healthBar"></div></div></div>
 <div class="stat"><div class="statline"><span>INFECTION</span><strong id="infection">0%</strong></div><div class="track"><div class="fill" id="infectionBar"></div></div></div>
 <div><div class="statline"><span>SCORE<span class="leveltag" id="levelScore"></span></span></div><strong id="score" class="number">0000</strong></div>
@@ -198,7 +198,7 @@ const HEART_BELOW=50;
 function heartbeatSound(dt){
  if(health>=HEART_BELOW||health<=0){heartIn=0;return}
  heartIn-=dt;if(heartIn>0)return;
- sound.heart(1-health/HEART_BELOW);heartIn=.48+.72*health/HEART_BELOW;
+ sound.heart(1-health/HEART_BELOW);beatAge=0;heartIn=.48+.72*health/HEART_BELOW;
 }
 function penalize(points){score=Math.max(0,score-points)}
 function award(points,p){score+=points;effects.push({zone:selected,x:p.x,y:p.y,amount:points,age:0,kind:"points",duration:.78})}
@@ -379,11 +379,79 @@ const showMute=()=>{$("mute").textContent=sound.muted()?"SOUND OFF":"SOUND ON";$
 $("mute").onclick=()=>{sound.toggle();showMute()};showMute();
 document.addEventListener?.("visibilitychange",()=>sound.background(document.hidden));
 $("antibody").onclick=()=>{if(phase!=="running"||!charges.antibody)return;charges.antibody--;const z=zones[selected];for(let i=0;i<ANTIBODY_COUNT;i++){const a=(i+rnd(0,.8))/ANTIBODY_COUNT*Math.PI*2,x=W/2+Math.cos(a)*W*.46,y=H/2+Math.sin(a)*H*.45;z.antibodies.push({x,y,vx:-Math.cos(a)*90,vy:-Math.sin(a)*90,angle:rnd(0,6.28),spin:i%2?1:-1,age:0,latch:0,target:null})}sound.shimmer();setMessage("ANTIBODIES RELEASED: "+z.name.toUpperCase());updateUI()};
+// ---- Living body: decoration on the map only. It reads the round's state, never
+// changes it, and never uses the gameplay random numbers.
+const HEART={x:133,y:115},GREEN="196,224,150";
+let bodyLast=0,beatAge=9,lastBeat=-1,breath=0,flow=0,idleClock=0;
+const stain=defs.map(()=>0),ripple=defs.map((d,i)=>i*.37);
+const still=window.matchMedia?.("(prefers-reduced-motion: reduce)");
+const mirror=path=>path.map(([x,y])=>[248-x,y]);
+const VESSELS=(()=>{
+ const arm=[[128,100],[118,85],[100,81],[85,89],[78,108],[72,130],[67,152],[59,172],[50,194],[42,214]];
+ const leg=[[127,122],[124,150],[123,188],[112,206],[104,225],[101,260],[103,288],[98,320],[96,360],[94,395]];
+ const neck=[[130,100],[127,86],[118,70],[115,54],[111,38],[115,20]];
+ const gut=[[126,124],[124,150],[113,164],[107,184],[122,196]];
+ return [arm,mirror(arm),leg,mirror(leg),neck,mirror(neck),gut].map((path,k)=>{
+  const steps=path.slice(1).map((p,i)=>Math.hypot(p[0]-path[i][0],p[1]-path[i][1])),length=steps.reduce((a,b)=>a+b,0);
+  return {path,steps,length,count:[10,10,12,12,6,6,4][k]};
+ });
+})();
+function along(v,d){let i=0;while(i<v.steps.length-1&&d>v.steps[i]){d-=v.steps[i];i++}const a=v.path[i],b=v.path[i+1],k=Math.min(1,d/v.steps[i]);return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,(b[0]-a[0])/v.steps[i],(b[1]-a[1])/v.steps[i]]}
+// Soft-edged cut-outs of the scan, so an organ can swell without a visible seam.
+const organs={};
+function organ(name,x,y,rx,ry){
+ if(organs[name])return organs[name];
+ const o=document.createElement("canvas"),k=3,w=rx*2,h=ry*2;o.width=w*k;o.height=h*k;const g=o.getContext("2d");
+ g.scale(k,k);g.drawImage(artwork.body,-19.333-(x-rx),-(y-ry),286.666,430);
+ g.globalCompositeOperation="destination-in";g.translate(rx,ry);g.scale(rx,ry);
+ const m=g.createRadialGradient(0,0,.7,0,0,1);m.addColorStop(0,"#000");m.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=m;g.fillRect(-1,-1,2,2);
+ return organs[name]={o,x,y,rx,ry};
+}
+function swell(a,k){bc.drawImage(a.o,a.x-a.rx*k,a.y-a.ry*k,a.rx*2*k,a.ry*2*k)}
+function glow(x,y,r,color,alpha){if(alpha<.004)return;const g=bc.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${color},${alpha})`);g.addColorStop(.45,`rgba(${color},${alpha*.45})`);g.addColorStop(1,`rgba(${color},0)`);bc.fillStyle=g;bc.fillRect(x-r,y-r,r*2,r*2)}
+// A double beat: a strong first swell and a softer second.
+const beatShape=a=>Math.exp(-(((a-.09)/.07)**2))+.55*Math.exp(-(((a-.29)/.08)**2));
+function livingBody(t){
+ const dt=clamp(t-bodyLast,0,.1);bodyLast=t;
+ const moving=phase!=="paused"&&phase!=="lost"&&!still?.matches,weak=1-health/100;
+ // Amber rises quickly where cells or viruses are active and fades over about
+ // four seconds once the region has nothing active.
+ if(phase!=="paused")zones.forEach((z,i)=>{const n=regionAlert(z),aim=phase==="ready"?0:n?clamp(.12+n/22,0,1):0;stain[i]=aim>stain[i]?Math.min(aim,stain[i]+dt*.8):Math.max(aim,stain[i]-dt*.25)});
+ if(moving){
+  beatAge+=dt;idleClock+=dt;breath+=dt*Math.PI*2/(5-1.8*weak);
+  if(phase!=="running"||health>=HEART_BELOW){const b=Math.floor((phase==="running"?elapsed:idleClock)/BEAT_TIME);if(b!==lastBeat){lastBeat=b;beatAge=0}}
+  flow+=dt*(15+38*beatShape(beatAge));
+ }
+ const beat=still?.matches?0:beatShape(beatAge),air=still?.matches?0:.5-.5*Math.cos(breath);
+ if(ready("body")){
+  for(const a of [organ("lungL",106,110,18,29),organ("lungR",143,111,17,30)])swell(a,1+.055*air);
+  swell(organ("heart",HEART.x,HEART.y,14,18),1+.07*beat);
+ }
+ bc.save();bc.globalCompositeOperation="lighter";
+ glow(106,110,27,GREEN,.13*air);glow(143,111,26,GREEN,.13*air);
+ glow(HEART.x,HEART.y,20+7*beat,GREEN,.06+.36*beat);
+ defs.forEach((d,i)=>glow(d.x,d.y,24+14*stain[i],"230,120,30",.62*stain[i]));
+ bc.restore();
+ if(!still?.matches){
+  // Outward blood drifts one side of each vessel and returns on the other.
+  for(const v of VESSELS)for(let i=0;i<v.count;i++){
+   const loop=v.length*2,d=(flow+i*loop/v.count)%loop,out=d<v.length,[x,y,dx,dy]=along(v,out?d:loop-d),side=out?1.6:-1.6,edge=Math.min(1,Math.min(d%v.length,v.length-d%v.length)/14);
+   bc.globalAlpha=(out?.85:.5)*edge;bc.fillStyle=out?"#e4f5bd":"#a9c98a";bc.beginPath();bc.arc(x-dy*side,y+dx*side,out?1.05:.9,0,7);bc.fill();
+  }
+  // Rings leave infected regions more often, and stronger, as they worsen.
+  defs.forEach((d,i)=>{
+   const s=stain[i];if(s<.01)return;if(moving)ripple[i]+=dt*(.28+.5*s);
+   for(let k=0;k<3;k++){const f=(ripple[i]+k/3)%1;bc.globalAlpha=(1-f)*(.1+.65*s);bc.strokeStyle="#f0a24a";bc.lineWidth=1.6-f;bc.beginPath();bc.arc(d.x,d.y,12+f*(12+30*s),0,7);bc.stroke()}
+  });
+ }
+ bc.globalAlpha=1;
+}
 function drawBody(t){bc.setTransform(2,0,0,2,0,0);bc.clearRect(0,0,248,430);
  if(ready("body")){bc.drawImage(artwork.body,-19.333,0,286.666,430)}
  else{bc.lineWidth=1.25;bc.strokeStyle="#829b82";bc.fillStyle="rgba(97,132,103,.10)";bc.beginPath();bc.moveTo(108,76);bc.bezierCurveTo(99,68,94,52,96,37);bc.bezierCurveTo(97,12,117,6,124,6);bc.bezierCurveTo(144,6,157,24,154,44);bc.bezierCurveTo(154,60,147,69,140,76);bc.lineTo(140,89);bc.bezierCurveTo(156,91,179,95,185,112);bc.lineTo(200,171);bc.lineTo(213,222);bc.lineTo(205,232);bc.lineTo(193,223);bc.lineTo(173,166);bc.lineTo(162,140);bc.lineTo(164,197);bc.bezierCurveTo(170,218,174,245,164,267);bc.lineTo(159,322);bc.lineTo(165,390);bc.lineTo(177,406);bc.quadraticCurveTo(179,416,156,416);bc.lineTo(143,413);bc.lineTo(136,333);bc.lineTo(124,265);bc.lineTo(112,333);bc.lineTo(105,413);bc.lineTo(91,416);bc.quadraticCurveTo(69,416,72,406);bc.lineTo(84,390);bc.lineTo(89,322);bc.lineTo(84,267);bc.bezierCurveTo(74,245,78,218,84,197);bc.lineTo(86,140);bc.lineTo(75,166);bc.lineTo(55,223);bc.lineTo(43,232);bc.lineTo(35,222);bc.lineTo(48,171);bc.lineTo(63,112);bc.bezierCurveTo(69,95,92,91,108,89);bc.closePath();bc.fill();bc.stroke();
  function organ(fn){bc.beginPath();fn(bc);bc.fillStyle="rgba(147,178,143,.16)";bc.strokeStyle="#718b72";bc.fill();bc.stroke()}
  organ(c=>{c.ellipse(124,35,19,21,0,0,7)});organ(c=>{c.moveTo(119,103);c.bezierCurveTo(100,98,90,128,94,154);c.quadraticCurveTo(109,174,119,153);c.closePath()});organ(c=>{c.moveTo(129,103);c.bezierCurveTo(148,98,158,128,154,154);c.quadraticCurveTo(137,173,129,153);c.closePath()});organ(c=>{c.moveTo(124,159);c.bezierCurveTo(101,147,109,132,120,141);c.bezierCurveTo(135,126,143,148,124,159);c.closePath()});organ(c=>{c.ellipse(111,179,25,12,-.16,0,7)});organ(c=>{c.ellipse(138,184,14,23,.3,0,7)});organ(c=>{c.roundRect(100,205,49,39,11)});bc.strokeStyle="#566f5b";bc.beginPath();for(let i=0;i<5;i++){bc.moveTo(108,212+i*6);bc.bezierCurveTo(120,207+i*6,130,219+i*6,141,212+i*6)}bc.stroke();bc.beginPath();bc.moveTo(124,57);bc.lineTo(124,134);bc.moveTo(124,83);bc.lineTo(124,261);bc.moveTo(82,130);bc.lineTo(45,220);bc.moveTo(166,130);bc.lineTo(203,220);bc.moveTo(109,258);bc.lineTo(95,398);bc.moveTo(140,258);bc.lineTo(153,398);bc.stroke()}
+ livingBody(t);
  for(let i=0;i<defs.length;i++){let p=defs[i],n=regionAlert(zones[i]),latent=counts(zones[i]).latent,active=i===selected,size=active?13:9;bc.fillStyle="rgba(7,12,6,.64)";bc.beginPath();bc.arc(p.x,p.y,size+1.5,0,7);bc.fill();bc.strokeStyle=n?"#ffca79":latent?"#d1bd80":"#8fa986";bc.lineWidth=1.5;bc.fillStyle=bc.strokeStyle;if(n){bc.shadowColor="#d8a35b";bc.shadowBlur=8;bc.beginPath();bc.arc(p.x,p.y,3.8,0,7);bc.fill();bc.shadowBlur=0;bc.globalAlpha=.45;bc.beginPath();bc.arc(p.x,p.y,size+3+3*Math.sin(t*3),0,7);bc.stroke();bc.globalAlpha=1}if(!n&&latent)bc.setLineDash([3,3]);bc.beginPath();bc.arc(p.x,p.y,size,0,7);bc.stroke();bc.setLineDash([]);if(active){bc.beginPath();bc.arc(p.x,p.y,size+5,0,7);bc.stroke()}}
  bc.resetTransform()}
 function drawCellFallback(c,t){let dead=c.state==="dead",infected=c.state==="infected",latent=c.state==="latent",color=dead?"#354438":infected?"#d3a05b":"#a1bc98",a=dead?.2:1,pulse=Math.sin(t*1.25+c.seed)*1.7;let r=c.r+pulse;ctx.save();ctx.globalAlpha=a;let g=ctx.createRadialGradient(c.x-r*.24,c.y-r*.2,1,c.x,c.y,r);g.addColorStop(0,infected?"rgba(128,75,23,.38)":"rgba(106,142,100,.29)");g.addColorStop(.78,"rgba(40,65,42,.30)");g.addColorStop(1,infected?"rgba(221,158,74,.25)":"rgba(167,193,148,.23)");ctx.fillStyle=g;ctx.strokeStyle=color;ctx.lineWidth=infected?2.1:1.3;ctx.shadowColor=color;ctx.shadowBlur=infected?10:5;ctx.beginPath();for(let i=0;i<=64;i++){let a=i/64*Math.PI*2,rr=r*(1+.034*Math.sin(a*7+c.seed)+.018*Math.sin(a*11-c.seed+t*.7));let x=c.x+Math.cos(a)*rr,y=c.y+Math.sin(a)*rr;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.strokeStyle=infected?"#a67743":"#789574";ctx.lineWidth=1;ctx.fillStyle=infected?"rgba(180,94,42,.17)":"rgba(135,167,119,.13)";ctx.beginPath();ctx.ellipse(c.x-r*.08,c.y+r*.06,r*.28,r*.25,c.seed,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.globalAlpha=a*.35;for(let i=0;i<13;i++){let theta=i*2.399+c.seed,rr=r*(.50+.28*Math.sin(i*7+c.seed));ctx.beginPath();ctx.arc(c.x+Math.cos(theta)*rr,c.y+Math.sin(theta)*rr,1.4+(i%3)*.6,0,7);ctx.stroke()}ctx.globalAlpha=a;if(infected){ctx.beginPath();ctx.strokeStyle="#d7a358";ctx.lineWidth=3;ctx.arc(c.x,c.y,r+6,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(c.age/level().rupture,0,1));ctx.stroke();ctx.fillStyle="#e3be83";for(let i=0;i<3;i++){ctx.globalAlpha=i<c.hits?.18:.95;ctx.fillRect(c.x-11+i*8,c.y+r+11,5,3)}}else if(latent){ctx.strokeStyle="#aa986d";ctx.lineWidth=1.5;ctx.setLineDash([4,5]);ctx.beginPath();ctx.arc(c.x,c.y,r+5,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#b4a579";ctx.font="11px monospace";ctx.textAlign="center";ctx.fillText(Math.max(0,Math.ceil(c.activationAt-elapsed))+"s",c.x,c.y+r+17)}ctx.restore()}
