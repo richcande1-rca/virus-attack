@@ -2,6 +2,14 @@
 
 An original arcade clicker in which the player contains spreading infections across a stylized body map and live microscopic scopes.
 
+## v0.3 — Clinical scope visual upgrade
+
+- Original detailed anatomical scan, translucent host-cell and copper-red virus sprites.
+- Darkfield tissue texture, subtle optical depth, seeded organic fibers, animated cell membranes and drifting debris.
+- Amber infection heat, clearer status markers, hit flashes and rupturing membrane fragments.
+- Four optimized local WebP assets; no external dependencies or requests. The procedural sprites remain as a fallback when images are unavailable.
+- v0.2 gameplay, scoring, timings and hit radii are unchanged.
+
 ## v0.2
 
 - Six selectable body regions; infections keep evolving in the background.
@@ -13,7 +21,7 @@ An original arcade clicker in which the player contains spreading infections acr
 - Fixed Space-to-pause behavior after using a button; responsive desktop viewport, arm marker alignment and mobile layout.
 - Dependency-free HTML5 Canvas, keyboard and touch support.
 
-Open `index.html` directly in a browser, or serve the repository using a static web host such as GitHub Pages.
+Open `index.html` directly in a browser with the `assets/` directory alongside it, or serve the repository using a static web host such as GitHub Pages.
 
 The visual direction is a restrained, phosphor-green clinical scope. Biological processes and remedies are deliberately simplified, fictional game mechanics, not medical claims.
 
