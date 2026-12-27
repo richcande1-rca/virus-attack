@@ -39,6 +39,20 @@ return {api:window.testAPI,$:document.getElementById.bind(document),window,math}
  assert(quick.t.effects().some(e=>e.kind==='points'));quick.t.draw(5);
  console.log('Scoring checks PASS: early bonus, no debt, rupture farming is inferior, original-site reward only once, visible score effects.');
 }
+{
+ const {api:t,$}=build(12);$('action').onclick();const zones=t.zones(),still={vx:0,vy:0,r:9,angle:0,life:0,grace:99,original:false};
+ for(const z of zones){z.viruses=[];for(const c of z.cells)if(c.state==='infected')c.state='healthy'}
+ assert(zones[0].cells.length<zones[1].cells.length&&zones[3].cells.length>zones[1].cells.length);
+ t.select(1);zones[1].viruses=[{...still,x:450,y:280,kind:'splitter'}];t.attack({x:450,y:280});
+ assert.equal(zones[1].viruses.length,2);assert(zones[1].viruses.every(v=>v.kind==='standard'));
+ for(const v of [...zones[1].viruses])t.attack(v);assert.equal(zones[1].viruses.length,0);
+ zones[1].viruses=[{...still,x:450,y:280,life:2.5,kind:'cloaked'}];t.draw(1);t.attack({x:450,y:280});assert.equal(zones[1].viruses.length,0);
+ zones[2].viruses=[{...still,x:600,y:280,kind:'standard'}];for(let i=0;i<120;i++)t.tick(.01);assert(zones[2].viruses[0].x>601);zones[2].viruses=[];
+ const cost=i=>{const c=zones[i].cells.find(c=>c.state==='healthy');t.setHealth(100);t.infect(c);c.age=13.999;t.tick(.002);zones[i].viruses=[];return 100-t.health()};
+ assert(cost(0)>1.9*cost(4));assert(cost(2)>1.9*cost(4));
+ for(let i=0;i<6;i++){t.select(i);t.draw(1)}
+ console.log('Region and strain checks PASS: cell counts, splitter, cloaked, heart pulse, rupture costs.');
+}
 function run(seed,cps,delay,aim,remedies){
  const {api:t,$,math}=build(seed);$('action').onclick();let next=delay,step=.1,idle=0;
  while(t.phase()==='running'&&t.elapsed()<300){

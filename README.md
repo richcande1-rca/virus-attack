@@ -2,6 +2,17 @@
 
 An original arcade clicker in which the player contains spreading infections across a stylized body map and live microscopic scopes.
 
+## v0.5 — Six regions, three strains
+
+- Each region now behaves differently; its trait is shown beside its name in the scope header.
+  - Head: fewer cells, each worth 1.5x points and double the health loss on rupture.
+  - Lungs: viruses drift faster and sway with the breath.
+  - Heart: a steady pulse pushes viruses outward; ruptures cost double health.
+  - Abdomen: more, smaller cells and slow viruses.
+  - Arms and Legs: slower viruses, but a neglected outbreak spreads to other regions sooner.
+- Three virus strains, told apart by shape: standard (round), splitter (two lobes; breaks into two small viruses when hit) and cloaked (long, fades in and out; can be hit even while faded).
+- Incubation schedule, three-hit cells, power-ups and scoring rules are otherwise unchanged.
+
 ## v0.4 — Escalating containment
 
 - All 36 latent sites are still assigned at the start. A jittered, smoothly increasing activation density concentrates more deadlines toward the finale without scripted waves or new sites.
