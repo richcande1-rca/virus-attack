@@ -2,6 +2,10 @@
 
 An original arcade clicker in which the player contains spreading infections across a stylized body map and live microscopic scopes.
 
+## v0.8.1 — Level display
+
+- The current level is shown beside the score, or with the version number on phones and narrow windows.
+
 ## v0.8 — Three levels
 
 - Choose Mild, Acute or Critical on the start screen. The choice is remembered on the device, and Reset returns to the start screen to change it.
