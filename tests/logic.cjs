@@ -1,11 +1,11 @@
 const fs=require('fs'),assert=require('assert'),path=require('path');
 const source=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8').match(/<script>([\s\S]+)<\/script>/)[1];
-const injected=source.replace('initialize();requestAnimationFrame(frame);','initialize();window.testAPI={zones:()=>zones,phase:()=>phase,health:()=>health,score:()=>score,selected:()=>selected,charges:()=>charges,elapsed:()=>elapsed,quietFor:()=>quietFor,stats:()=>({...stats}),effects:()=>effects,penalize,containmentBonus,tick,attack,infect,select,stain:()=>[...stain],setLevel,level:()=>level(),setHealth:v=>health=v,updateUI,draw};requestAnimationFrame(frame);');
+const injected=source.replace('initialize();requestAnimationFrame(frame);','initialize();window.testAPI={zones:()=>zones,phase:()=>phase,health:()=>health,score:()=>score,selected:()=>selected,charges:()=>charges,elapsed:()=>elapsed,quietFor:()=>quietFor,stats:()=>({...stats}),effects:()=>effects,penalize,containmentBonus,tick,attack,infect,select,stain:()=>[...stain],optics:()=>({clock:opticsClock,region:opticsRegion,change:opticsChange}),setLevel,level:()=>level(),setHealth:v=>health=v,updateUI,draw};requestAnimationFrame(frame);');
 const canvas=new Proxy({}, {get(o,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});if(k in o)return o[k];return ()=>{}},set(o,k,v){o[k]=v;return true}});
 class Element{constructor(){this.style={};this.classes=new Set();this.classList={toggle:(k,on)=>{on?this.classes.add(k):this.classes.delete(k)}};this.handlers={};this.count={};this.hidden=false;this.disabled=false;this.children=[]}getContext(){return canvas}addEventListener(k,f){this.handlers[k]=f}appendChild(c){this.children.push(c)}querySelector(){return this.count}setAttribute(){}getBoundingClientRect(){return {left:0,top:0,width:900,height:560}}}
-function build(seed,storage){let state=seed>>>0;const math=Object.create(Math);math.random=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296};
+function build(seed,storage,reduce=false){let state=seed>>>0;const math=Object.create(Math);math.random=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296};
 const nodes=new Map();const document={getElementById(k){if(!nodes.has(k)){const e=new Element();if(k==='field')e.parentElement=new Element();nodes.set(k,e)}return nodes.get(k)},createElement(){return new Element()},activeElement:{tagName:"BUTTON"}};
-const window={localStorage:storage&&{getItem:k=>storage[k]??null,setItem:(k,v)=>{storage[k]=String(v)}},handlers:{},addEventListener(k,f){this.handlers[k]=f}};
+const window={matchMedia:()=>({matches:reduce}),localStorage:storage&&{getItem:k=>storage[k]??null,setItem:(k,v)=>{storage[k]=String(v)}},handlers:{},addEventListener(k,f){this.handlers[k]=f}};
 new Function('document','window','Math','requestAnimationFrame',injected)(document,window,math,()=>{});
 return {api:window.testAPI,$:document.getElementById.bind(document),window,math}}
 {
@@ -118,6 +118,20 @@ return {api:window.testAPI,$:document.getElementById.bind(document),window,math}
  for(const [key,power] of [['q','soup'],['w','water'],['e','rest'],['r','antibody']]){press(key,{ctrlKey:true});press(key,{repeat:true});assert.equal(t.charges()[power],2);press(key);assert.equal(t.charges()[power],1)}
  $('pause').onclick();press('q');assert.equal(t.charges().soup,1);window.handlers.pointermove({clientX:400,clientY:250});press('z');assert.equal(t.stats().shots,2);
  console.log('Key checks PASS: Z fires at the pointer once per press, also right after changing region; power-up keys; browser shortcuts, holds and pause ignored.');
+}
+{
+ const {api:t,$,math}=build(29);$('action').onclick();
+ t.draw(1);t.draw(1.1);const before=t.optics().clock;
+ t.select(2);const z=t.zones()[2];z.viruses=[];const c=z.cells[0];t.infect(c,true);
+ const center={x:c.x,y:c.y};
+ const snapshot=JSON.stringify([t.zones(),t.score(),t.elapsed(),t.health()]);
+ const real=math.random;math.random=()=>{throw Error('optics used gameplay random numbers')};
+ t.draw(1.2);assert.equal(t.optics().region,2);assert.equal(t.optics().change,t.optics().clock);assert(t.optics().clock>before);
+ assert.equal(JSON.stringify([t.zones(),t.score(),t.elapsed(),t.health()]),snapshot);
+ t.attack(center);t.attack(center);t.attack(center);assert.equal(c.state,'healthy');assert(t.effects().some(e=>e.kind==='cure'));
+ math.random=real;const stopped=t.optics().clock;$('pause').onclick();t.draw(2);assert.equal(t.optics().clock,stopped);
+ const reduced=build(29,undefined,true);reduced.$('action').onclick();reduced.api.draw(1);reduced.api.select(2);reduced.api.draw(2);assert.equal(reduced.api.optics().clock,0);
+ console.log('Darkfield checks PASS: optical transition does not move targets or use gameplay RNG; cure pulse, pause and reduced motion.');
 }
 function run(seed,cps,delay,aim,remedies){
  const {api:t,$,math}=build(seed);$('action').onclick();let next=delay,step=.1,idle=0;
