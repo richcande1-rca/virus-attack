@@ -2,6 +2,12 @@
 
 An original arcade clicker in which the player contains spreading infections across a stylized body map and live microscopic scopes.
 
+## v0.7 — Sound and case report
+
+- Synthesised sound with no audio files: scope hum, virus pops, cell taps, rupture thuds (quieter for regions not in view), an antibody shimmer, and a heartbeat that starts below 50% health and quickens as it falls. The Sound button's setting is remembered on the device, and sound stops while the tab is in the background.
+- A case report after every round: cells saved and ruptures by region, the worst-hit region, accuracy, time, power-ups used, and the best score stored on that device.
+- Gameplay and scoring are unchanged.
+
 ## v0.6 — Antibodies
 
 - Every incubating cell releases one virus as it activates.
