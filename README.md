@@ -2,6 +2,13 @@
 
 An original arcade clicker in which the player contains spreading infections across a stylized body map and live microscopic scopes.
 
+## v1.0
+
+- Z now does whatever a click would do at the pointer: fire in the scope, choose a region on the body map, or press any button. A shot fired just as a round ends cannot skip the case report.
+- Optional aim assist, switched on from the start screen and off by default. Near misses count: the margin around viruses doubles, and around infected cells slightly more than doubles. An accurate shot always takes the target it is on. The case report notes rounds that used it.
+- Region buttons are no longer cut off in browser windows around 800 pixels wide.
+- Scoring, difficulty and default aiming are unchanged.
+
 ## v0.10 — Darkfield visual overhaul
 
 - New high-detail anatomical scan and three-dimensional tissue texture, with animated organ movement, circulation, and a slow scanning light.
@@ -97,7 +104,7 @@ The visual direction is a restrained, phosphor-green clinical scope. Biological 
 
 - Select a body map hotspot or a region button (keys 1–6). Region counts show active / incubating sites.
 - Click/tap viruses and active infected cells. Dashed incubating cells cannot be neutralized until they activate.
-- Or press Z to fire at the pointer, one shot per press.
+- Or press Z to click or fire at the pointer, once per press.
 - Use the remedy buttons (keys Q, W, E, R) when needed; Space or Pause suspends the outbreak.
 
 ## Logic and pacing tests

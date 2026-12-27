@@ -4,10 +4,10 @@ const injected=source.replace('initialize();requestAnimationFrame(frame);','init
 const canvas=new Proxy({}, {get(o,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});if(k in o)return o[k];return ()=>{}},set(o,k,v){o[k]=v;return true}});
 class Element{constructor(){this.style={};this.classes=new Set();this.classList={toggle:(k,on)=>{on?this.classes.add(k):this.classes.delete(k)}};this.handlers={};this.count={};this.hidden=false;this.disabled=false;this.children=[]}getContext(){return canvas}addEventListener(k,f){this.handlers[k]=f}appendChild(c){this.children.push(c)}querySelector(){return this.count}setAttribute(){}getBoundingClientRect(){return {left:0,top:0,width:900,height:560}}}
 function build(seed,storage,reduce=false){let state=seed>>>0;const math=Object.create(Math);math.random=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296};
-const nodes=new Map();const document={getElementById(k){if(!nodes.has(k)){const e=new Element();if(k==='field')e.parentElement=new Element();nodes.set(k,e)}return nodes.get(k)},createElement(){return new Element()},activeElement:{tagName:"BUTTON"}};
+const nodes=new Map();const document={getElementById(k){if(!nodes.has(k)){const e=new Element();if(k==='field')e.parentElement=new Element();nodes.set(k,e)}return nodes.get(k)},createElement(){return new Element()},under:null,elementFromPoint(){return this.under===null?this.getElementById("field"):this.under},activeElement:{tagName:"BUTTON"}};
 const window={matchMedia:()=>({matches:reduce}),localStorage:storage&&{getItem:k=>storage[k]??null,setItem:(k,v)=>{storage[k]=String(v)}},handlers:{},addEventListener(k,f){this.handlers[k]=f}};
 new Function('document','window','Math','requestAnimationFrame',injected)(document,window,math,()=>{});
-return {api:window.testAPI,$:document.getElementById.bind(document),window,math}}
+return {api:window.testAPI,$:document.getElementById.bind(document),window,math,document}}
 {
  const {api:t,$,window}=build(12);assert.equal(t.phase(),'ready');t.draw(1);$('action').onclick();
  const sites=t.zones().flatMap(z=>z.cells).filter(c=>c.state==='latent');assert.equal(sites.length,36);
@@ -132,6 +132,25 @@ return {api:window.testAPI,$:document.getElementById.bind(document),window,math}
  math.random=real;const stopped=t.optics().clock;$('pause').onclick();t.draw(2);assert.equal(t.optics().clock,stopped);
  const reduced=build(29,undefined,true);reduced.$('action').onclick();reduced.api.draw(1);reduced.api.select(2);reduced.api.draw(2);assert.equal(reduced.api.optics().clock,0);
  console.log('Darkfield checks PASS: optical transition does not move targets or use gameplay RNG; cure pulse, pause and reduced motion.');
+}
+{
+ const saved={},{api:t,$,window,document}=build(12,saved);let now=1e6;const real=performance.now;performance.now=()=>now;
+ const z=()=>window.handlers.keydown({key:'z',code:'KeyZ',repeat:false,preventDefault(){}});
+ const button=f=>{const b={disabled:false,clicks:0,click(){this.clicks++;f?.()}};b.closest=()=>b;return b};
+ $('field').getBoundingClientRect=()=>({left:0,top:0,width:900,height:560});$('body').getBoundingClientRect=()=>({left:0,top:0,width:248,height:430});
+ window.handlers.pointermove({clientX:150,clientY:308});
+ const begin=$('action');begin.closest=()=>begin;begin.click=()=>begin.onclick();document.under=begin;z();assert.equal(t.phase(),'running');
+ document.under=$('body');z();assert.equal(t.selected(),5);assert.equal(t.stats().shots,0);
+ const any=button();document.under=any;z();assert.equal(any.clicks,1);any.disabled=true;z();assert.equal(any.clicks,1);
+ document.under=begin;t.setHealth(.0001);t.tick(1);assert.equal(t.phase(),'lost');z();assert.equal(t.phase(),'lost');now+=1000;z();assert.equal(t.phase(),'running');
+ $('reset').onclick();
+ const lone=x=>{t.select(0);const q=t.zones()[0];q.viruses=[{x:300,y:200,vx:0,vy:0,r:9,angle:0,life:0,grace:99,original:false,kind:'standard'}];for(const c of q.cells)c.state='healthy';t.attack({x:300+x,y:200});return q.viruses.length};
+ $('action').onclick();assert.equal(lone(21),0);assert.equal(lone(22),1);$('assist').onclick();assert.equal(saved['virus-attack-assist'],undefined);
+ $('reset').onclick();$('assist').onclick();assert.equal(saved['virus-attack-assist'],'1');$('action').onclick();assert.equal(lone(33),0);assert.equal(lone(34),1);
+ const q=t.zones()[0],c=q.cells[0];q.viruses=[{x:c.x+c.r+30,y:c.y,vx:0,vy:0,r:9,angle:0,life:0,grace:99,original:false,kind:'standard'}];t.infect(c);t.attack({x:c.x+c.r-1,y:c.y});assert.equal(c.hits,1);assert.equal(q.viruses.length,1);
+ t.attack({x:c.x,y:c.y-c.r-14});assert.equal(c.hits,2);
+ t.setHealth(.0001);t.tick(1);assert($('report').innerHTML.includes('Aim assist on'));performance.now=real;
+ console.log('v1.0 checks PASS: Z presses buttons and the body map, cannot skip the report, aim assist off by default, locked during play, accurate shots first, remembered and reported.');
 }
 function run(seed,cps,delay,aim,remedies){
  const {api:t,$,math}=build(seed);$('action').onclick();let next=delay,step=.1,idle=0;
