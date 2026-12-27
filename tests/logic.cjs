@@ -66,6 +66,19 @@ return {api:window.testAPI,$:document.getElementById.bind(document),window,math}
  $('antibody').onclick();$('antibody').onclick();assert.equal(t.charges().antibody,0);$('reset').onclick();assert.equal(t.charges().antibody,2);assert(t.zones().every(z=>!z.antibodies.length));
  console.log('Antibody checks PASS: one region only, all strains, cells untouched, no points, expiry, charges, reset.');
 }
+{
+ const {api:t,$,window}=build(12);const saved={};window.localStorage={getItem:k=>saved[k]??null,setItem:(k,v)=>{saved[k]=String(v)}};
+ $('action').onclick();assert.equal($('report').hidden,true);const z=t.zones()[1];t.select(1);z.viruses=[];
+ const c=z.cells.find(c=>c.state==='infected');for(let i=0;i<3;i++)t.attack(c);t.attack({x:-500,y:-500});
+ assert.equal(z.saved,1);assert.equal(t.stats().shots,4);assert.equal(t.stats().hits,3);
+ const d=z.cells.find(c=>c.state==='infected');d.age=13.999;t.tick(.01);assert.equal(z.ruptures,1);
+ $('soup').onclick();const before=t.score();t.setHealth(.001);t.tick(1);assert.equal(t.phase(),'lost');
+ const report=$('report');assert.equal(report.hidden,false);assert(report.innerHTML.includes('LUNGS · WORST HIT</td><td>1</td><td>1</td>'));assert(report.innerHTML.includes('Accuracy 75%'));assert(report.innerHTML.includes('Soup 1 · Water 0'));
+ assert.equal(t.score(),before+Math.min(300,5));assert.equal(saved['virus-attack-best'],String(t.score()));
+ $('mute').onclick();assert.equal(saved['virus-attack-muted'],'1');assert.equal($('mute').textContent,'SOUND OFF');$('mute').onclick();assert.equal(saved['virus-attack-muted'],'0');
+ $('action').onclick();assert.equal(report.hidden,true);assert.equal(t.stats().shots,0);assert(t.zones().every(z=>!z.saved&&!z.ruptures));
+ console.log('Report and sound checks PASS: region figures, accuracy, power-ups, best score, score unchanged, mute remembered, silent without Web Audio.');
+}
 function run(seed,cps,delay,aim,remedies){
  const {api:t,$,math}=build(seed);$('action').onclick();let next=delay,step=.1,idle=0;
  while(t.phase()==='running'&&t.elapsed()<300){

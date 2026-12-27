@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Virus Attack! — v0.6</title>
+<title>Virus Attack! — v0.7</title>
 <style>
 :root{color-scheme:dark;--bg:#080d0a;--panel:#101a14;--line:#43584a;--ink:#c1d0b0;--dim:#82947f;--amber:#d7a358;--red:#d77754;font-family:"Courier New",monospace}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at center,#17241a,var(--bg) 66%);color:var(--ink);min-height:100svh}button{font:inherit;color:inherit;cursor:pointer;background:#142019;border:1px solid var(--line);border-radius:3px}button:hover:not(:disabled),button:focus-visible{border-color:var(--ink);background:#25382a;outline:none}button:disabled{opacity:.4;cursor:default}button:active:not(:disabled){transform:translateY(1px)}.shell{max-width:1500px;padding:18px;margin:auto}.top{display:flex;gap:24px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 3px 16px}.brand{letter-spacing:.11em;font-size:clamp(17px,2.4vw,30px);font-weight:700;white-space:nowrap}.version{font-size:10px;color:var(--dim);font-weight:400;letter-spacing:normal}.stat{flex:1;max-width:250px;min-width:85px}.statline{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.08em;white-space:nowrap}.track{height:7px;margin-top:7px;border:1px solid var(--line);background:#080d0a}.fill{height:100%;width:100%;background:#a8c19c;transition:width .2s}#infectionBar{background:var(--amber);width:0}.number{font-size:23px;letter-spacing:.05em}.top button{padding:8px 10px;font-size:12px}.board{display:grid;grid-template-columns:minmax(222px,25%) minmax(0,1fr);gap:12px;margin-top:12px}.panel{border:1px solid var(--line);background:linear-gradient(135deg,#121e16,#080e0a);border-radius:5px;overflow:hidden;position:relative}.panelhead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;color:var(--dim)}.panelhead strong{color:var(--ink);font-size:13px;font-weight:normal}.bodymap{display:block;width:100%;height:auto;max-width:252px;margin:0 auto;aspect-ratio:248/430;cursor:pointer}.region-list{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;padding:8px 10px 12px}.region{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 8px;font-size:11px;letter-spacing:.04em}.region .dot{width:7px;height:7px;background:#708d6c;border-radius:50%;flex:none}.region .count{margin-left:auto;color:var(--dim)}.region.active{border-color:#b5c7a3;background:#253429}.region.hot .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}.region.hot .count{color:var(--amber)}.scope{display:flex;flex-direction:column}.scopehead{color:var(--ink)}.scopehead #localCount{color:var(--amber);font-size:11px}.field{position:relative;flex:1;min-height:300px;overflow:hidden;background:#070c09;display:flex;align-items:center;justify-content:center}.field:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.11) 3px 4px);opacity:.7}.field canvas{width:100%;height:auto;aspect-ratio:900/560;display:block;cursor:crosshair;touch-action:none}.overlay{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;background:rgba(5,10,7,.74);padding:18px}.overlay[hidden]{display:none}.overlay h1{font-size:clamp(19px,3vw,34px);letter-spacing:.12em;margin:0 0 9px}.overlay p{max-width:440px;line-height:1.6;color:#a5b59b;font-size:13px;margin:0 auto 20px}.overlay button{padding:12px 20px;border:1px solid #a0b78c;letter-spacing:.15em;justify-self:center}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-top:1px solid var(--line)}.power{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;text-align:left;padding:10px 8px;min-width:0}.power .symbol{font-size:23px;opacity:.85}.power .name{display:block;font-size:12px;letter-spacing:.08em}.power small{display:block;font-size:10px;color:var(--dim);margin-top:4px}.power.ready{border-color:#849b73}.status{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--dim);padding:12px 0;line-height:1.5}.status strong{font-weight:normal;color:var(--ink)}.alert{color:var(--amber)!important}.help{font-size:11px;color:var(--dim);line-height:1.5}
@@ -56,21 +56,35 @@ body{background:radial-gradient(ellipse at 50% 35%,#1a2317 0%,#080d08 72%)}
 @media(max-width:760px){#regionTrait{display:block;font-size:10px;margin:3px 0 0}}
 .controls{grid-template-columns:repeat(4,1fr)}
 @media(max-width:760px){.controls{grid-template-columns:repeat(2,1fr)}}
+.report{width:min(560px,100%);margin:0 auto 14px;font-size:12px;color:#b9c8a9}
+.report table{width:100%;border-collapse:collapse;margin-bottom:10px}
+.report th{font-weight:normal;color:var(--dim);font-size:11px;letter-spacing:.08em}
+.report th,.report td{padding:4px 8px;border-bottom:1px solid #43584a80;text-align:right}
+.report th:first-child,.report td:first-child{text-align:left}
+.report .worst td{color:var(--amber)}
+.report div{line-height:1.7}
+.report[hidden]{display:none}
+.field.reporting .overlay{background:rgba(5,10,7,.9);align-content:safe center;overflow:auto;padding:10px}
+.field.reporting .overlay p{margin-bottom:10px}
+.field.reporting .overlay h1{font-size:clamp(18px,2.2vw,28px)}
+@media(max-width:760px){.field.reporting canvas{position:absolute;inset:0}.field.reporting .overlay{position:relative;width:100%}.report th,.report td{padding:4px 5px}.brand{order:-2;width:auto;flex:1 0 60%}#mute{order:-1}}
+.field.reporting .overlay p{max-width:640px}
+@media(min-width:761px) and (max-height:720px){.field.reporting .overlay{padding:4px 10px}.field.reporting .overlay h1{font-size:18px;margin-bottom:4px}.field.reporting .overlay p{font-size:12px;line-height:1.35;margin-bottom:5px}.report{margin-bottom:6px;font-size:11px}.report table{margin-bottom:4px}.report th,.report td{padding:1px 8px}.report div{line-height:1.45}.field.reporting .overlay button{padding:6px 16px}}
 </style>
 </head>
 <body>
 <main class="shell">
 <header class="top">
-<div class="brand">VIRUS ATTACK! <span class="version">v0.6</span></div>
+<div class="brand">VIRUS ATTACK! <span class="version">v0.7</span></div>
 <div class="stat"><div class="statline"><span>HEALTH</span><strong id="health">100%</strong></div><div class="track"><div class="fill" id="healthBar"></div></div></div>
 <div class="stat"><div class="statline"><span>INFECTION</span><strong id="infection">0%</strong></div><div class="track"><div class="fill" id="infectionBar"></div></div></div>
 <div><div class="statline">SCORE</div><strong id="score" class="number">0000</strong></div>
-<button id="pause" aria-label="Pause game">PAUSE</button><button id="reset">RESET</button>
+<button id="mute" aria-pressed="false">SOUND ON</button><button id="pause" aria-label="Pause game">PAUSE</button><button id="reset">RESET</button>
 </header>
 <div class="board">
 <section class="panel bodypanel"><div class="panelhead"><strong>BODY OVERVIEW</strong><span id="hotCount">0 ALERTS</span></div><div class="mapframe"><canvas id="body" class="bodymap" width="496" height="860" aria-label="Interactive body map; use region buttons to select"></canvas></div><div class="region-list" id="regions"></div></section>
 <section class="panel scope"><div class="panelhead scopehead"><strong><span id="regionName">LUNGS</span> <small id="regionTrait"></small></strong><span id="localCount">0 VIR · 0 INF · 0 INC</span></div>
-<div class="field"><canvas id="field" width="900" height="560" aria-label="Microscopic battlefield. Click viruses or infected cells."></canvas><div class="overlay" id="overlay"><h1 id="overlayTitle">VIRUS DETECTED</h1><p id="overlayText">Select a region. Click drifting viruses and neutralize infected cells before they rupture. Outbreaks continue in other regions while you fight.</p><button id="action">BEGIN</button></div></div>
+<div class="field"><canvas id="field" width="900" height="560" aria-label="Microscopic battlefield. Click viruses or infected cells."></canvas><div class="overlay" id="overlay"><h1 id="overlayTitle">VIRUS DETECTED</h1><p id="overlayText">Select a region. Click drifting viruses and neutralize infected cells before they rupture. Outbreaks continue in other regions while you fight.</p><div class="report" id="report" hidden></div><button id="action">BEGIN</button></div></div>
 <div class="controls"><button class="power" id="soup"><span class="symbol">♨</span><span><span class="name">SOUP</span><small id="soupSub">Health boost · 2</small></span></button><button class="power" id="water"><span class="symbol">◉</span><span><span class="name">WATER</span><small id="waterSub">Slow spread · 2</small></span></button><button class="power" id="rest"><span class="symbol">☾</span><span><span class="name">REST</span><small id="restSub">Regrow cells · 2</small></span></button><button class="power" id="antibody"><span class="symbol">Y</span><span><span class="name">ANTIBODIES</span><small id="antibodySub">This region · 2</small></span></button></div>
 </section></div>
 <footer class="status"><div><strong id="message">SYSTEM READY</strong></div><div>VIRUS <span style="color:#d77754">●</span> &nbsp; INFECTED <span style="color:#d7a358">●</span> &nbsp; INCUBATING <span style="color:#aa986d">◌</span></div></footer>
@@ -106,11 +120,60 @@ if(typeof Image!=="undefined")for(const name of ["body","cell","virus","tissue"]
 const ready=name=>!!(artwork[name]?.complete&&artwork[name].naturalWidth>0);
 const backgrounds=new WeakMap();
 const rnd=(a,b)=>a+Math.random()*(b-a), clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-let zones=[], selected=1, phase="ready", health=100, score=0, elapsed=0, slowed=0, charges={}, effects=[], cursor=null, message="", messageTime=0, last=0, quietFor=0, stats={};
+let zones=[], selected=1, phase="ready", health=100, score=0, elapsed=0, slowed=0, charges={}, effects=[], cursor=null, message="", messageTime=0, last=0, quietFor=0, stats={}, heartIn=0;
 const RUPTURE_TIME=14, CONTAINMENT_TIME=8, LATENT_MIN=9, LATENT_MAX=113;
 // Invert a continuously increasing activation density. Its linear term
 // supplies early pressure; the quartic term concentrates sites near the finale.
 function activationQuantile(u){let lo=0,hi=1;for(let n=0;n<18;n++){const m=(lo+hi)/2;if(.52*m+.48*m**4<u)lo=m;else hi=m}return (lo+hi)/2}
+// Small per-device settings. Storage can be unavailable, so failures are ignored.
+const store={get(k){try{return window.localStorage.getItem("virus-attack-"+k)}catch{return null}},set(k,v){try{window.localStorage.setItem("virus-attack-"+k,v)}catch{}}};
+// All sound is synthesised; there are no audio files. Without Web Audio, or
+// before the first click, every call does nothing.
+const sound=(()=>{
+ const AC=window.AudioContext||window.webkitAudioContext;
+ let ac=null,master,hum,noise,muted=store.get("muted")==="1",lastThud=-1;
+ function unlock(){
+  if(!AC)return;
+  if(!ac){
+   ac=new AC();master=ac.createGain();master.gain.value=muted?0:.7;
+   const limit=ac.createDynamicsCompressor();master.connect(limit);limit.connect(ac.destination);
+   noise=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+   hum=ac.createGain();hum.gain.value=0;hum.connect(master);
+   for(const [f,g] of [[82,.5],[110.4,.35],[164.6,.12]]){const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;v.gain.value=g;o.connect(v);v.connect(hum);o.start()}
+  }
+  if(ac.state==="suspended")ac.resume();
+ }
+ function tone(type,from,to,time,gain,delay=0,attack=.004){
+  const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;
+  o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+time);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+attack);g.gain.exponentialRampToValueAtTime(.0001,t+time);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+time+.02);
+ }
+ function burst(cutoff,time,gain){
+  const t=ac.currentTime,n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise;f.type="lowpass";f.frequency.value=cutoff;
+  g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+time);n.connect(f);f.connect(g);g.connect(master);n.start(t);n.stop(t+time);
+ }
+ const live=()=>ac&&!muted&&ac.state!=="closed";
+ return {
+  unlock,
+  pop(){if(!live())return;const k=.9+Math.random()*.25;tone("sine",560*k,190*k,.1,.2)},
+  tap(){if(!live())return;tone("triangle",210,120,.08,.22);burst(700,.05,.12)},
+  thud(near){if(!live()||ac.currentTime-lastThud<.07)return;lastThud=ac.currentTime;const k=near?1:.3;tone("sine",135,44,.5,.7*k);tone("triangle",200,70,.18,.2*k);burst(420,.3,.45*k)},
+  shimmer(){if(!live())return;[1180,1480,1770,2210,2650,2960].forEach((f,i)=>tone("sine",f,f*1.02,.8,.05,i*.07,.05))},
+  heart(level){if(!live())return;const g=.25+.35*level;tone("sine",105,52,.16,g);tone("triangle",150,75,.07,g*.35);tone("sine",92,48,.15,g*.7,.19)},
+  hum(on){if(ac)hum.gain.setTargetAtTime(on?.075:0,ac.currentTime,.4)},
+  toggle(){muted=!muted;store.set("muted",muted?"1":"0");unlock();if(ac)master.gain.setTargetAtTime(muted?0:.7,ac.currentTime,.02);return muted},
+  muted:()=>muted,
+  // Silence everything while the tab is in the background.
+  background(hidden){if(ac)hidden?ac.suspend():ac.resume()}
+ };
+})();
+const HEART_BELOW=50;
+function heartbeatSound(dt){
+ if(health>=HEART_BELOW||health<=0){heartIn=0;return}
+ heartIn-=dt;if(heartIn>0)return;
+ sound.heart(1-health/HEART_BELOW);heartIn=.48+.72*health/HEART_BELOW;
+}
 function penalize(points){score=Math.max(0,score-points)}
 function award(points,p){score+=points;effects.push({zone:selected,x:p.x,y:p.y,amount:points,age:0,kind:"points",duration:.78})}
 function containmentBonus(){
@@ -120,14 +183,14 @@ function containmentBonus(){
  return 500+Math.round(health*12)+preservation+cleanliness;
 }
 const counts=z=>({viruses:z.viruses.length,infected:z.cells.filter(c=>c.state==="infected").length,dead:z.cells.filter(c=>c.state==="dead").length,latent:z.cells.filter(c=>c.state==="latent").length});
-function createZone(name,trait){let cells=[];for(let i=0;i<trait.cells;i++){for(let j=0;j<100;j++){let c={x:rnd(60,W-60),y:rnd(60,H-60),r:rnd(trait.rMin,trait.rMax),seed:rnd(0,Math.PI*2),state:"healthy",age:0,hits:0};if(cells.every(p=>dist(p,c)>p.r+c.r+12)){cells.push(c);break}}}return {name,trait,cells,viruses:[],antibodies:[],spill:0}}
+function createZone(name,trait){let cells=[];for(let i=0;i<trait.cells;i++){for(let j=0;j<100;j++){let c={x:rnd(60,W-60),y:rnd(60,H-60),r:rnd(trait.rMin,trait.rMax),seed:rnd(0,Math.PI*2),state:"healthy",age:0,hits:0};if(cells.every(p=>dist(p,c)>p.r+c.r+12)){cells.push(c);break}}}return {name,trait,cells,viruses:[],antibodies:[],spill:0,saved:0,ruptures:0}}
 const randomKind=()=>{const k=Math.random();return k<.2?"splitter":k<.38?"cloaked":"standard"};
 function spawn(z,x,y,n=1,original=false,kinds=[]){for(let i=0;i<n&&z.viruses.length<145;i++){let a=rnd(0,Math.PI*2),s=rnd(16,32);z.viruses.push({x:clamp(x+rnd(-13,13),17,W-17),y:clamp(y+rnd(-13,13),17,H-17),vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:rnd(8,12),angle:rnd(0,6.28),life:rnd(0,3),grace:1.15,original,kind:kinds[i]||randomKind()})}}
 function infect(c,original=false){c.original=original||c.state==="latent";c.state="infected";c.age=0;c.hits=0}
 // Incubating cells are assigned once at the start. No external waves are spawned.
 function initialize(){
  zones=defs.map((d,i)=>createZone(d.name,traits[i]));selected=1;health=100;score=0;elapsed=0;slowed=0;quietFor=0;
- charges={soup:2,water:2,rest:2,antibody:2};effects=[];cursor=null;phase="ready";stats={originalTotal:3,originalSaved:0,secondary:0,ruptures:0,spills:0,neutralized:0,destroyed:0};
+ charges={soup:2,water:2,rest:2,antibody:2};effects=[];cursor=null;phase="ready";stats={originalTotal:3,originalSaved:0,secondary:0,ruptures:0,spills:0,neutralized:0,destroyed:0,shots:0,hits:0};heartIn=0;
  let lung=zones[1],head=zones[0],seed=lung.cells[Math.floor(lung.cells.length/2)];
  infect(seed,true);infect(lung.cells[0],true);infect(head.cells[0],true);spawn(lung,seed.x+55,seed.y,4,true,["standard","standard","standard","splitter"]);spawn(head,W*.65,H*.25,2,true,["standard","cloaked"]);
  // Six pre-existing latent sites per region. The continuously skewed
@@ -146,8 +209,18 @@ function initialize(){
  setMessage("SYSTEM READY",0);
  showOverlay("VIRUS DETECTED","Click viruses and hit amber cells three times before they rupture. Dashed rings are incubating sites: monitor all regions until every infection is contained.","BEGIN");updateUI();
 }
-function showOverlay(title,txt,btn){$("overlayTitle").textContent=title;$("overlayText").textContent=txt;$("action").textContent=btn;$("overlay").hidden=false}
-function start(){phase="running";$("overlay").hidden=true;setMessage("CONTAIN THE OUTBREAK",3);updateUI()}
+function showOverlay(title,txt,btn){$("overlayTitle").textContent=title;$("overlayText").textContent=txt;$("action").textContent=btn;$("overlay").hidden=false;$("report").hidden=true;field.parentElement?.classList.toggle("reporting",false);sound.hum(false)}
+// End-of-round summary. It only reads the round's figures; it never changes the score.
+function showReport(){
+ const best=Math.max(score,Number(store.get("best"))||0);store.set("best",String(best));
+ const most=Math.max(...zones.map(z=>z.ruptures)),worst=most>0?zones.findIndex(z=>z.ruptures===most):-1;
+ const rows=zones.map((z,i)=>`<tr${i===worst?' class="worst"':""}><td>${z.name.toUpperCase()}${i===worst?" · WORST HIT":""}</td><td>${z.saved}</td><td>${z.ruptures}</td></tr>`).join("");
+ const secs=Math.floor(elapsed),time=Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0"),accuracy=stats.shots?Math.round(100*stats.hits/stats.shots)+"%":"—";
+ const used=[["Soup","soup"],["Water","water"],["Rest","rest"],["Antibodies","antibody"]].map(([n,k])=>n+" "+(2-charges[k])).join(" · ");
+ $("report").innerHTML=`<table><thead><tr><th>REGION</th><th>CELLS SAVED</th><th>RUPTURES</th></tr></thead><tbody>${rows}</tbody></table><div>Accuracy ${accuracy} · Time ${time} · Best score on this device ${best}</div><div>Used: ${used}</div>`;
+ $("report").hidden=false;field.parentElement?.classList.toggle("reporting",true);
+}
+function start(){phase="running";sound.unlock();sound.hum(true);$("overlay").hidden=true;setMessage("CONTAIN THE OUTBREAK",3);updateUI()}
 function togglePause(){if(phase==="running"){phase="paused";showOverlay("PAUSED","The outbreak is suspended.","RESUME")}else if(phase==="paused")start();updateUI()}
 function setMessage(txt,duration=3){message=txt;messageTime=duration}
 function select(i){selected=i;cursor=null;updateUI()}
@@ -168,7 +241,7 @@ function tick(dt){
    if(c.state!=="infected")continue;
    c.age+=dt*rate;
    if(c.age>=RUPTURE_TIME){
-    c.state="dead";c.age=0;health=clamp(health-trait.ruptureCost,0,100);stats.ruptures++;penalize(65);spawn(z,c.x,c.y,3);
+    c.state="dead";c.age=0;health=clamp(health-trait.ruptureCost,0,100);stats.ruptures++;z.ruptures++;sound.thud(zi===selected);penalize(65);spawn(z,c.x,c.y,3);
     effects.push({zone:zi,x:c.x,y:c.y,r:c.r,age:0,color:"#e1b877",kind:"rupture",duration:.95});
     if(zi===selected)setMessage("CELL RUPTURE — VIRUSES RELEASED");
    }
@@ -198,14 +271,15 @@ function tick(dt){
   if(count>0)health=clamp(health-dt*(count*.0055),0,100);
  }
  effects=effects.filter(e=>(e.age+=dt)<(e.duration||.45));
+ heartbeatSound(dt);
  const allClear=zones.every(z=>regionAlert(z)===0&&counts(z).latent===0);
  quietFor=allClear?quietFor+dt:0;
  if(health<=0){
   phase="lost";const salvage=Math.min(300,stats.neutralized*5+stats.destroyed*2);score+=salvage;
-  showOverlay("SYSTEM FAILURE","Score: "+score+" (+"+salvage+" recovery credit). "+stats.neutralized+" cells contained, "+stats.ruptures+" ruptures.","TRY AGAIN");setMessage("HOST LOST",0)
+  showOverlay("SYSTEM FAILURE","Score: "+score+" (+"+salvage+" recovery credit). "+stats.neutralized+" cells contained, "+stats.ruptures+" ruptures.","TRY AGAIN");setMessage("HOST LOST",0);showReport()
  }else if(quietFor>=CONTAINMENT_TIME){
   phase="won";const bonus=containmentBonus();score+=bonus;
-  showOverlay("INFECTION CONTAINED","Final score: "+score+" (+"+bonus+" containment bonus). "+stats.originalSaved+"/"+stats.originalTotal+" original sites saved; "+stats.ruptures+" ruptures.","PLAY AGAIN");setMessage("ALL REGIONS CLEAR",0)
+  showOverlay("INFECTION CONTAINED","Final score: "+score+" (+"+bonus+" containment bonus). "+stats.originalSaved+"/"+stats.originalTotal+" original sites saved; "+stats.ruptures+" ruptures.","PLAY AGAIN");setMessage("ALL REGIONS CLEAR",0);showReport()
  }
 }
 // A splitter breaks into two small standard viruses that fly apart.
@@ -241,15 +315,15 @@ function moveAntibodies(z,zi,dt){
  z.antibodies=z.antibodies.filter(a=>a.age<ANTIBODY_TIME||a.latch>0);
 }
 function attack(p){
- if(phase!=="running")return;
+ if(phase!=="running")return;stats.shots++;
  const z=zones[selected],v=z.viruses.filter(v=>dist(v,p)<=v.r+12).sort((a,b)=>dist(a,p)-dist(b,p))[0];
  if(v){
-  z.viruses.splice(z.viruses.indexOf(v),1);if(v.kind==="splitter")split(z,v);stats.destroyed++;award(v.original?15:5,v);
+  z.viruses.splice(z.viruses.indexOf(v),1);if(v.kind==="splitter")split(z,v);stats.destroyed++;stats.hits++;sound.pop();award(v.original?15:5,v);
   effects.push({zone:selected,x:v.x,y:v.y,r:14,age:0,color:"#e9f5ca",kind:"virus",duration:.48});updateUI();return
  }
  const c=z.cells.filter(c=>c.state==="infected"&&dist(c,p)<=c.r+6).sort((a,b)=>dist(a,p)-dist(b,p))[0];
  if(c){
-  c.hits++;let points=2;
+  c.hits++;stats.hits++;sound.tap();let points=2;
   effects.push({zone:selected,x:p.x,y:p.y,r:18,age:0,color:"#f1cc8f",kind:"hit",duration:.38});
   if(c.hits>=3){
    // Saving an original site quickly is worth more than cleaning up secondary
@@ -258,7 +332,7 @@ function attack(p){
    if(c.original){points+=60+Math.round(120*speed*speed*speed);stats.originalSaved++}
    else points+=12+Math.round(10*speed);
    points=Math.round(points*z.trait.value);
-   stats.neutralized++;c.state="healthy";c.age=0;c.hits=0;c.original=false;setMessage("CELL NEUTRALIZED")
+   stats.neutralized++;z.saved++;c.state="healthy";c.age=0;c.hits=0;c.original=false;setMessage("CELL NEUTRALIZED")
   }
   award(points,p);updateUI()
  }
@@ -270,7 +344,10 @@ $("action").onclick=()=>{if(phase==="won"||phase==="lost"){initialize();start()}
 $("soup").onclick=()=>{if(phase!=="running"||!charges.soup)return;charges.soup--;health=clamp(health+18,0,100);setMessage("SOUP POWER-UP: HEALTH RESTORED");updateUI()};
 $("water").onclick=()=>{if(phase!=="running"||!charges.water)return;charges.water--;slowed+=12;setMessage("WATER POWER-UP: SPREAD SLOWED");updateUI()};
 $("rest").onclick=()=>{if(phase!=="running"||!charges.rest)return;charges.rest--;let regenerated=0;for(let z of zones)for(let c of z.cells)if(c.state==="dead"){c.state="healthy";c.age=0;c.hits=0;regenerated++}health=clamp(health+5,0,100);setMessage("REST POWER-UP: "+regenerated+" CELLS REGENERATED");updateUI()};
-$("antibody").onclick=()=>{if(phase!=="running"||!charges.antibody)return;charges.antibody--;const z=zones[selected];for(let i=0;i<ANTIBODY_COUNT;i++){const a=(i+rnd(0,.8))/ANTIBODY_COUNT*Math.PI*2,x=W/2+Math.cos(a)*W*.46,y=H/2+Math.sin(a)*H*.45;z.antibodies.push({x,y,vx:-Math.cos(a)*90,vy:-Math.sin(a)*90,angle:rnd(0,6.28),spin:i%2?1:-1,age:0,latch:0,target:null})}setMessage("ANTIBODIES RELEASED: "+z.name.toUpperCase());updateUI()};
+const showMute=()=>{$("mute").textContent=sound.muted()?"SOUND OFF":"SOUND ON";$("mute").setAttribute("aria-pressed",String(sound.muted()))};
+$("mute").onclick=()=>{sound.toggle();showMute()};showMute();
+document.addEventListener?.("visibilitychange",()=>sound.background(document.hidden));
+$("antibody").onclick=()=>{if(phase!=="running"||!charges.antibody)return;charges.antibody--;const z=zones[selected];for(let i=0;i<ANTIBODY_COUNT;i++){const a=(i+rnd(0,.8))/ANTIBODY_COUNT*Math.PI*2,x=W/2+Math.cos(a)*W*.46,y=H/2+Math.sin(a)*H*.45;z.antibodies.push({x,y,vx:-Math.cos(a)*90,vy:-Math.sin(a)*90,angle:rnd(0,6.28),spin:i%2?1:-1,age:0,latch:0,target:null})}sound.shimmer();setMessage("ANTIBODIES RELEASED: "+z.name.toUpperCase());updateUI()};
 function drawBody(t){bc.setTransform(2,0,0,2,0,0);bc.clearRect(0,0,248,430);
  if(ready("body")){bc.drawImage(artwork.body,-19.333,0,286.666,430)}
  else{bc.lineWidth=1.25;bc.strokeStyle="#829b82";bc.fillStyle="rgba(97,132,103,.10)";bc.beginPath();bc.moveTo(108,76);bc.bezierCurveTo(99,68,94,52,96,37);bc.bezierCurveTo(97,12,117,6,124,6);bc.bezierCurveTo(144,6,157,24,154,44);bc.bezierCurveTo(154,60,147,69,140,76);bc.lineTo(140,89);bc.bezierCurveTo(156,91,179,95,185,112);bc.lineTo(200,171);bc.lineTo(213,222);bc.lineTo(205,232);bc.lineTo(193,223);bc.lineTo(173,166);bc.lineTo(162,140);bc.lineTo(164,197);bc.bezierCurveTo(170,218,174,245,164,267);bc.lineTo(159,322);bc.lineTo(165,390);bc.lineTo(177,406);bc.quadraticCurveTo(179,416,156,416);bc.lineTo(143,413);bc.lineTo(136,333);bc.lineTo(124,265);bc.lineTo(112,333);bc.lineTo(105,413);bc.lineTo(91,416);bc.quadraticCurveTo(69,416,72,406);bc.lineTo(84,390);bc.lineTo(89,322);bc.lineTo(84,267);bc.bezierCurveTo(74,245,78,218,84,197);bc.lineTo(86,140);bc.lineTo(75,166);bc.lineTo(55,223);bc.lineTo(43,232);bc.lineTo(35,222);bc.lineTo(48,171);bc.lineTo(63,112);bc.bezierCurveTo(69,95,92,91,108,89);bc.closePath();bc.fill();bc.stroke();
