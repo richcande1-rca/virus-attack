@@ -2,6 +2,11 @@
 
 An original arcade clicker in which the player contains spreading infections across a stylized body map and live microscopic scopes.
 
+## v0.9.1 — Music
+
+- An original dark ambient score, generated in code with no audio files. A drone and airy pads play throughout, a synth pulse builds with the outbreak, and a tense upper layer joins when health is low. It resolves when the infection is contained and sinks away when the host is lost.
+- Separate Music and Sound buttons; each setting is remembered on the device.
+
 ## v0.9 — Living body
 
 - The body map is alive: a heartbeat glow, breathing lungs and faint circulation along the main vessels. Below 50% health the pulse quickens with the heartbeat sound, and breathing speeds up.
