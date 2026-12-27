@@ -246,7 +246,7 @@ function showReport(){
  $("report").innerHTML=`<table><thead><tr><th>REGION</th><th>CELLS SAVED</th><th>RUPTURES</th></tr></thead><tbody>${rows}</tbody></table><div>Level ${level().name} · Accuracy ${accuracy} · Time ${time} · Best on ${level().name} ${best}</div><div>Used: ${used}</div>`;
  $("report").hidden=false;field.parentElement?.classList.toggle("reporting",true);
 }
-function start(){phase="running";sound.unlock();sound.hum(true);$("overlay").hidden=true;setMessage("CONTAIN THE OUTBREAK",3);updateUI()}
+function start(){phase="running";field.parentElement?.classList.toggle("choosing",false);sound.unlock();sound.hum(true);$("overlay").hidden=true;setMessage("CONTAIN THE OUTBREAK",3);updateUI()}
 function togglePause(){if(phase==="running"){phase="paused";showOverlay("PAUSED","The outbreak is suspended.","RESUME")}else if(phase==="paused")start();updateUI()}
 function setMessage(txt,duration=3){message=txt;messageTime=duration}
 function select(i){selected=i;cursor=null;updateUI()}

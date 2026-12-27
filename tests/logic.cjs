@@ -2,9 +2,9 @@ const fs=require('fs'),assert=require('assert'),path=require('path');
 const source=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8').match(/<script>([\s\S]+)<\/script>/)[1];
 const injected=source.replace('initialize();requestAnimationFrame(frame);','initialize();window.testAPI={zones:()=>zones,phase:()=>phase,health:()=>health,score:()=>score,selected:()=>selected,charges:()=>charges,elapsed:()=>elapsed,quietFor:()=>quietFor,stats:()=>({...stats}),effects:()=>effects,penalize,containmentBonus,tick,attack,infect,select,setLevel,level:()=>level(),setHealth:v=>health=v,updateUI,draw};requestAnimationFrame(frame);');
 const canvas=new Proxy({}, {get(o,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});if(k in o)return o[k];return ()=>{}},set(o,k,v){o[k]=v;return true}});
-class Element{constructor(){this.style={};this.classList={toggle(){}};this.handlers={};this.count={};this.hidden=false;this.disabled=false;this.children=[]}getContext(){return canvas}addEventListener(k,f){this.handlers[k]=f}appendChild(c){this.children.push(c)}querySelector(){return this.count}setAttribute(){}getBoundingClientRect(){return {left:0,top:0,width:900,height:560}}}
+class Element{constructor(){this.style={};this.classes=new Set();this.classList={toggle:(k,on)=>{on?this.classes.add(k):this.classes.delete(k)}};this.handlers={};this.count={};this.hidden=false;this.disabled=false;this.children=[]}getContext(){return canvas}addEventListener(k,f){this.handlers[k]=f}appendChild(c){this.children.push(c)}querySelector(){return this.count}setAttribute(){}getBoundingClientRect(){return {left:0,top:0,width:900,height:560}}}
 function build(seed,storage){let state=seed>>>0;const math=Object.create(Math);math.random=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296};
-const nodes=new Map();const document={getElementById(k){if(!nodes.has(k))nodes.set(k,new Element());return nodes.get(k)},createElement(){return new Element()},activeElement:{tagName:"BUTTON"}};
+const nodes=new Map();const document={getElementById(k){if(!nodes.has(k)){const e=new Element();if(k==='field')e.parentElement=new Element();nodes.set(k,e)}return nodes.get(k)},createElement(){return new Element()},activeElement:{tagName:"BUTTON"}};
 const window={localStorage:storage&&{getItem:k=>storage[k]??null,setItem:(k,v)=>{storage[k]=String(v)}},handlers:{},addEventListener(k,f){this.handlers[k]=f}};
 new Function('document','window','Math','requestAnimationFrame',injected)(document,window,math,()=>{});
 return {api:window.testAPI,$:document.getElementById.bind(document),window,math}}
@@ -90,6 +90,8 @@ return {api:window.testAPI,$:document.getElementById.bind(document),window,math}
   t.setHealth(.0001);t.tick(1);assert.equal(t.phase(),'lost');assert.equal($('levels').hidden,true);assert($('report').innerHTML.includes('Level '+l.name));assert($('report').innerHTML.includes('Best on '+l.name));$('reset').onclick()};
  for(const key of ['mild','critical','acute'])wake(key);
  assert.equal(saved['virus-attack-best-acute'],'5410');assert('virus-attack-best-critical' in saved);
+ const frame=$('field').parentElement.classes;assert(frame.has('choosing'));$('action').onclick();assert(!frame.has('choosing'));
+ t.setHealth(.0001);t.tick(1);assert(frame.has('reporting')&&!frame.has('choosing'));$('action').onclick();assert(!frame.has('reporting')&&!frame.has('choosing'));$('reset').onclick();assert(frame.has('choosing'));
  t.setLevel('critical');({api:t,$}=build(3,saved));assert.equal(t.level().name,'Critical');
  console.log('Level checks PASS: releases, rupture time, incubation window, locked during play, separate bests, earlier best kept, level remembered.');
 }
