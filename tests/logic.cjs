@@ -18,7 +18,7 @@ return {api:window.testAPI,$:document.getElementById.bind(document),window,math}
  window.handlers.keydown({code:'Space',key:' ',preventDefault(){},repeat:false});assert.equal(t.phase(),'running');
  for(const z of t.zones()){z.viruses=[];for(const c of z.cells)if(c.state==='infected')c.state='healthy'}
  t.tick(.5);assert.equal(t.phase(),'running');assert.equal(t.quietFor(),0);
- c.activationAt=t.elapsed();t.tick(.01);assert.equal(c.state,'infected');c.age=13.9;t.tick(.15);assert.equal(c.state,'dead');assert(z.viruses.length===3);assert.equal(t.score(),0);t.attack(z.viruses[0]);assert.equal(t.score(),5);assert(t.effects().some(e=>e.kind==='points'&&e.amount===5));t.penalize(500);assert.equal(t.score(),0);
+ c.activationAt=t.elapsed();t.tick(.01);assert.equal(c.state,'infected');assert.equal(z.viruses.length,1);z.viruses=[];c.age=13.9;t.tick(.15);assert.equal(c.state,'dead');assert(z.viruses.length===3);assert.equal(t.score(),0);t.attack(z.viruses[0]);assert.equal(t.score(),5);assert(t.effects().some(e=>e.kind==='points'&&e.amount===5));t.penalize(500);assert.equal(t.score(),0);
  z.viruses=[];let good=z.cells.find(x=>x.state==='healthy');t.infect(good);for(let i=0;i<3;i++)t.attack(good);assert.equal(good.state,'healthy');
  $('rest').onclick();assert.equal(c.state,'healthy');$('water').onclick();assert.equal(t.charges().water,1);
  for(const z of t.zones()){z.viruses=[];for(const c of z.cells)c.state='healthy'}
