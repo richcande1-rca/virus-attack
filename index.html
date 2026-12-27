@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Virus Attack! — v0.9.1</title>
+<title>Virus Attack! — v0.9.2</title>
 <style>
 :root{color-scheme:dark;--bg:#080d0a;--panel:#101a14;--line:#43584a;--ink:#c1d0b0;--dim:#82947f;--amber:#d7a358;--red:#d77754;font-family:"Courier New",monospace}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at center,#17241a,var(--bg) 66%);color:var(--ink);min-height:100svh}button{font:inherit;color:inherit;cursor:pointer;background:#142019;border:1px solid var(--line);border-radius:3px}button:hover:not(:disabled),button:focus-visible{border-color:var(--ink);background:#25382a;outline:none}button:disabled{opacity:.4;cursor:default}button:active:not(:disabled){transform:translateY(1px)}.shell{max-width:1500px;padding:18px;margin:auto}.top{display:flex;gap:24px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 3px 16px}.brand{letter-spacing:.11em;font-size:clamp(17px,2.4vw,30px);font-weight:700;white-space:nowrap}.version{font-size:10px;color:var(--dim);font-weight:400;letter-spacing:normal}.stat{flex:1;max-width:250px;min-width:85px}.statline{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.08em;white-space:nowrap}.track{height:7px;margin-top:7px;border:1px solid var(--line);background:#080d0a}.fill{height:100%;width:100%;background:#a8c19c;transition:width .2s}#infectionBar{background:var(--amber);width:0}.number{font-size:23px;letter-spacing:.05em}.top button{padding:8px 10px;font-size:12px}.board{display:grid;grid-template-columns:minmax(222px,25%) minmax(0,1fr);gap:12px;margin-top:12px}.panel{border:1px solid var(--line);background:linear-gradient(135deg,#121e16,#080e0a);border-radius:5px;overflow:hidden;position:relative}.panelhead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;color:var(--dim)}.panelhead strong{color:var(--ink);font-size:13px;font-weight:normal}.bodymap{display:block;width:100%;height:auto;max-width:252px;margin:0 auto;aspect-ratio:248/430;cursor:pointer}.region-list{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;padding:8px 10px 12px}.region{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 8px;font-size:11px;letter-spacing:.04em}.region .dot{width:7px;height:7px;background:#708d6c;border-radius:50%;flex:none}.region .count{margin-left:auto;color:var(--dim)}.region.active{border-color:#b5c7a3;background:#253429}.region.hot .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}.region.hot .count{color:var(--amber)}.scope{display:flex;flex-direction:column}.scopehead{color:var(--ink)}.scopehead #localCount{color:var(--amber);font-size:11px}.field{position:relative;flex:1;min-height:300px;overflow:hidden;background:#070c09;display:flex;align-items:center;justify-content:center}.field:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.11) 3px 4px);opacity:.7}.field canvas{width:100%;height:auto;aspect-ratio:900/560;display:block;cursor:crosshair;touch-action:none}.overlay{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;background:rgba(5,10,7,.74);padding:18px}.overlay[hidden]{display:none}.overlay h1{font-size:clamp(19px,3vw,34px);letter-spacing:.12em;margin:0 0 9px}.overlay p{max-width:440px;line-height:1.6;color:#a5b59b;font-size:13px;margin:0 auto 20px}.overlay button{padding:12px 20px;border:1px solid #a0b78c;letter-spacing:.15em;justify-self:center}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-top:1px solid var(--line)}.power{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;text-align:left;padding:10px 8px;min-width:0}.power .symbol{font-size:23px;opacity:.85}.power .name{display:block;font-size:12px;letter-spacing:.08em}.power small{display:block;font-size:10px;color:var(--dim);margin-top:4px}.power.ready{border-color:#849b73}.status{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--dim);padding:12px 0;line-height:1.5}.status strong{font-weight:normal;color:var(--ink)}.alert{color:var(--amber)!important}.help{font-size:11px;color:var(--dim);line-height:1.5}
@@ -89,12 +89,18 @@ body{background:radial-gradient(ellipse at 50% 35%,#1a2317 0%,#080d08 72%)}
 @media(max-width:760px){.audio{order:-1;gap:4px}.top .audio button{padding:6px 4px;font-size:10px}.brand{flex:1 0 50%}}
 @media(min-width:761px) and (max-width:860px){.top{gap:9px}.top button{padding:8px 6px;font-size:11px}}
 @media(max-width:380px){.brand{font-size:17px}.version{font-size:9px}.brand .version{letter-spacing:0}}
+.key{font:inherit;font-size:10px;line-height:1;padding:2px 4px;border:1px solid #56674b;border-radius:2px;color:var(--dim);background:#0a110b}
+.power{position:relative}.power .key{position:absolute;top:6px;right:6px}
+.region .key{margin-right:6px}
+@media(max-width:1200px){.region .key{display:none}}
+@media(max-width:1000px),(hover:none){.key{display:none}}
+@media(max-width:760px),(hover:none){.keyhelp{display:none}}
 </style>
 </head>
 <body>
 <main class="shell">
 <header class="top">
-<div class="brand">VIRUS ATTACK! <span class="version">v0.9.1<span class="leveltag" id="levelPhone"></span></span></div>
+<div class="brand">VIRUS ATTACK! <span class="version">v0.9.2<span class="leveltag" id="levelPhone"></span></span></div>
 <div class="stat"><div class="statline"><span>HEALTH</span><strong id="health">100%</strong></div><div class="track"><div class="fill" id="healthBar"></div></div></div>
 <div class="stat"><div class="statline"><span>INFECTION</span><strong id="infection">0%</strong></div><div class="track"><div class="fill" id="infectionBar"></div></div></div>
 <div><div class="statline"><span>SCORE<span class="leveltag" id="levelScore"></span></span></div><strong id="score" class="number">0000</strong></div>
@@ -104,10 +110,10 @@ body{background:radial-gradient(ellipse at 50% 35%,#1a2317 0%,#080d08 72%)}
 <section class="panel bodypanel"><div class="panelhead"><strong>BODY OVERVIEW</strong><span id="hotCount">0 ALERTS</span></div><div class="mapframe"><canvas id="body" class="bodymap" width="496" height="860" aria-label="Interactive body map; use region buttons to select"></canvas></div><div class="region-list" id="regions"></div></section>
 <section class="panel scope"><div class="panelhead scopehead"><strong><span id="regionName">LUNGS</span> <small id="regionTrait"></small></strong><span id="localCount">0 VIR · 0 INF · 0 INC</span></div>
 <div class="field"><canvas id="field" width="900" height="560" aria-label="Microscopic battlefield. Click viruses or infected cells."></canvas><div class="overlay" id="overlay"><h1 id="overlayTitle">VIRUS DETECTED</h1><p id="overlayText">Select a region. Click drifting viruses and neutralize infected cells before they rupture. Outbreaks continue in other regions while you fight.</p><div class="report" id="report" hidden></div><div class="levels" id="levels" role="group" aria-label="Level"></div><button id="action">BEGIN</button></div></div>
-<div class="controls"><button class="power" id="soup"><span class="symbol">♨</span><span><span class="name">SOUP</span><small id="soupSub">Health boost · 2</small></span></button><button class="power" id="water"><span class="symbol">◉</span><span><span class="name">WATER</span><small id="waterSub">Slow spread · 2</small></span></button><button class="power" id="rest"><span class="symbol">☾</span><span><span class="name">REST</span><small id="restSub">Regrow cells · 2</small></span></button><button class="power" id="antibody"><span class="symbol">Y</span><span><span class="name">ANTIBODIES</span><small id="antibodySub">This region · 2</small></span></button></div>
+<div class="controls"><button class="power" id="soup"><span class="symbol">♨</span><span><span class="name">SOUP</span><small id="soupSub">Health boost · 2</small></span><kbd class="key">Q</kbd></button><button class="power" id="water"><span class="symbol">◉</span><span><span class="name">WATER</span><small id="waterSub">Slow spread · 2</small></span><kbd class="key">W</kbd></button><button class="power" id="rest"><span class="symbol">☾</span><span><span class="name">REST</span><small id="restSub">Regrow cells · 2</small></span><kbd class="key">E</kbd></button><button class="power" id="antibody"><span class="symbol">Y</span><span><span class="name">ANTIBODIES</span><small id="antibodySub">This region · 2</small></span><kbd class="key">R</kbd></button></div>
 </section></div>
 <footer class="status"><div><strong id="message">SYSTEM READY</strong></div><div>VIRUS <span style="color:#d77754">●</span> &nbsp; INFECTED <span style="color:#d7a358">●</span> &nbsp; INCUBATING <span style="color:#aa986d">◌</span></div></footer>
-<div class="help">Click viruses; hit active infected cells three times. Dashed rings indicate incubating cells, not yet targetable. Twin-lobed viruses split when hit; long ones fade in and out. Antibodies hunt viruses in the region you are viewing. Region counts = active / incubating. Space pauses.</div>
+<div class="help">Click viruses; hit active infected cells three times. Dashed rings indicate incubating cells, not yet targetable. Twin-lobed viruses split when hit; long ones fade in and out. Antibodies hunt viruses in the region you are viewing. Region counts = active / incubating. Space pauses.<span class="keyhelp"> On a touchpad, steer with one hand and press Z to fire at the pointer. Keys 1–6 switch regions; Q, W, E and R use the power-ups.</span></div>
 </main>
 <script>
 (() => {
@@ -336,7 +342,7 @@ function updateUI(){
  for(let i=0;i<zones.length;i++){let b=regionButtons[i],n=regionAlert(zones[i]),l=counts(zones[i]).latent;b.classList.toggle("hot",n>0);b.classList.toggle("latent",l>0);b.classList.toggle("active",i===selected);b.setAttribute("aria-pressed",String(i===selected));b.querySelector(".count").textContent=n||l?n+"/"+l:"CLEAR";b.title=n+" active · "+l+" incubating"}
  for(const k of ["soup","water","rest","antibody"]){$(k).disabled=phase!=="running"||!charges[k];$(k).classList.toggle("ready",phase==="running"&&charges[k]>0);$(k+"Sub").textContent=({soup:"Health boost",water:slowed>0?"Slowed "+Math.ceil(slowed)+"s":"Slow spread",rest:"Regrow cells",antibody:zones[selected].antibodies.length?"Active "+Math.ceil(Math.max(0,...zones[selected].antibodies.map(a=>ANTIBODY_TIME-a.age)))+"s":"This region"}[k])+" · "+charges[k]}
 }
-const regionButtons=defs.map((d,i)=>{let b=document.createElement("button");b.className="region";b.innerHTML='<span class="dot"></span><span>'+d.name.toUpperCase()+'</span><span class="count"></span>';b.addEventListener("click",()=>select(i));$("regions").appendChild(b);return b});
+const regionButtons=defs.map((d,i)=>{let b=document.createElement("button");b.className="region";b.innerHTML='<span class="dot"></span><span><kbd class="key">'+(i+1)+'</kbd>'+d.name.toUpperCase()+'</span><span class="count"></span>';b.addEventListener("click",()=>select(i));$("regions").appendChild(b);return b});
 function tick(dt){
  elapsed+=dt;slowed=Math.max(0,slowed-dt);if(messageTime>0&&(messageTime-=dt)<=0)message="";
  let rate=slowed>0?.40:1;const beat=heartbeat();
@@ -446,7 +452,21 @@ function attack(p){
 function point(e,el,w,h){let r=el.getBoundingClientRect();return{x:(e.clientX-r.left)*w/r.width,y:(e.clientY-r.top)*h/r.height}}
 field.addEventListener("pointermove",e=>{cursor=point(e,field,W,H)});field.addEventListener("pointerleave",()=>cursor=null);field.addEventListener("pointerdown",e=>{e.preventDefault();attack(point(e,field,W,H))});
 body.addEventListener("pointerdown",e=>{let p=point(e,body,248,430),n=defs.map((d,i)=>({i,d:dist(p,d)})).sort((a,b)=>a.d-b.d)[0];if(n.d<36)select(n.i)});
-$("action").onclick=()=>{if(phase==="won"||phase==="lost"){initialize();start()}else start()};$("pause").onclick=togglePause;$("reset").onclick=()=>initialize();window.addEventListener("keydown",e=>{if(e.code==="Space"&&(phase==="running"||phase==="paused")){e.preventDefault();if(!e.repeat)togglePause()}if(/^[1-6]$/.test(e.key))select(Number(e.key)-1)});
+$("action").onclick=()=>{if(phase==="won"||phase==="lost"){initialize();start()}else start()};$("pause").onclick=togglePause;$("reset").onclick=()=>initialize();// Remember where the pointer is on the page, so a key can fire there even just
+// after changing region or closing a panel, before the pointer moves again.
+let pointer=null;
+for(const kind of ["pointermove","pointerdown"])window.addEventListener(kind,e=>{pointer={clientX:e.clientX,clientY:e.clientY}});
+function aim(){if(!pointer)return null;const p=point(pointer,field,W,H);return p.x>=0&&p.x<=W&&p.y>=0&&p.y<=H?p:null}
+const POWER_KEYS={q:"soup",w:"water",e:"rest",r:"antibody"};
+window.addEventListener("keydown",e=>{
+ // Leave browser shortcuts such as Ctrl+R alone.
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const k=e.key.toLowerCase();
+ if(phase==="running"&&!e.repeat){
+  if(k==="z"){const p=aim();if(p){cursor=p;attack(p)}}
+  else if(Object.hasOwn(POWER_KEYS,k))$(POWER_KEYS[k]).onclick();
+ }
+ if(e.code==="Space"&&(phase==="running"||phase==="paused")){e.preventDefault();if(!e.repeat)togglePause()}if(/^[1-6]$/.test(e.key)){select(Number(e.key)-1);cursor=aim()}});
 $("soup").onclick=()=>{if(phase!=="running"||!charges.soup)return;charges.soup--;health=clamp(health+18,0,100);setMessage("SOUP POWER-UP: HEALTH RESTORED");updateUI()};
 $("water").onclick=()=>{if(phase!=="running"||!charges.water)return;charges.water--;slowed+=12;setMessage("WATER POWER-UP: SPREAD SLOWED");updateUI()};
 $("rest").onclick=()=>{if(phase!=="running"||!charges.rest)return;charges.rest--;let regenerated=0;for(let z of zones)for(let c of z.cells)if(c.state==="dead"){c.state="healthy";c.age=0;c.hits=0;regenerated++}health=clamp(health+5,0,100);setMessage("REST POWER-UP: "+regenerated+" CELLS REGENERATED");updateUI()};

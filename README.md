@@ -2,6 +2,12 @@
 
 An original arcade clicker in which the player contains spreading infections across a stylized body map and live microscopic scopes.
 
+## v0.9.2 — Keys for touchpads
+
+- Z fires at the pointer, one shot per press, so a touchpad only has to steer.
+- Q, W, E and R use Soup, Water, Rest and Antibodies. Keys 1–6 still switch regions.
+- Key labels appear on the buttons, except on phones, touch screens and narrow windows.
+
 ## v0.9.1 — Music
 
 - An original dark ambient score, generated in code with no audio files. A drone and airy pads play throughout, a synth pulse builds with the outbreak, and a tense upper layer joins when health is low. It resolves when the infection is contained and sinks away when the host is lost.
@@ -84,7 +90,8 @@ The visual direction is a restrained, phosphor-green clinical scope. Biological 
 
 - Select a body map hotspot or a region button (keys 1–6). Region counts show active / incubating sites.
 - Click/tap viruses and active infected cells. Dashed incubating cells cannot be neutralized until they activate.
-- Use the remedy buttons when needed; Space or Pause suspends the outbreak.
+- Or press Z to fire at the pointer, one shot per press.
+- Use the remedy buttons (keys Q, W, E, R) when needed; Space or Pause suspends the outbreak.
 
 ## Logic and pacing tests
 
