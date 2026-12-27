@@ -2,6 +2,11 @@
 
 An original arcade clicker in which the player contains spreading infections across a stylized body map and live microscopic scopes.
 
+## v0.6 — Antibodies
+
+- Every incubating cell releases one virus as it activates.
+- New power-up with two uses: antibodies swarm the region being viewed for about ten seconds, latch onto viruses and destroy them. They ignore infected cells, and their kills award no points.
+
 ## v0.5 — Six regions, three strains
 
 - Each region now behaves differently; its trait is shown beside its name in the scope header.

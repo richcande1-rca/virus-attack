@@ -18,7 +18,7 @@ return {api:window.testAPI,$:document.getElementById.bind(document),window,math}
  window.handlers.keydown({code:'Space',key:' ',preventDefault(){},repeat:false});assert.equal(t.phase(),'running');
  for(const z of t.zones()){z.viruses=[];for(const c of z.cells)if(c.state==='infected')c.state='healthy'}
  t.tick(.5);assert.equal(t.phase(),'running');assert.equal(t.quietFor(),0);
- c.activationAt=t.elapsed();t.tick(.01);assert.equal(c.state,'infected');c.age=13.9;t.tick(.15);assert.equal(c.state,'dead');assert(z.viruses.length===3);assert.equal(t.score(),0);t.attack(z.viruses[0]);assert.equal(t.score(),5);assert(t.effects().some(e=>e.kind==='points'&&e.amount===5));t.penalize(500);assert.equal(t.score(),0);
+ c.activationAt=t.elapsed();t.tick(.01);assert.equal(c.state,'infected');assert.equal(z.viruses.length,1);z.viruses=[];c.age=13.9;t.tick(.15);assert.equal(c.state,'dead');assert(z.viruses.length===3);assert.equal(t.score(),0);t.attack(z.viruses[0]);assert.equal(t.score(),5);assert(t.effects().some(e=>e.kind==='points'&&e.amount===5));t.penalize(500);assert.equal(t.score(),0);
  z.viruses=[];let good=z.cells.find(x=>x.state==='healthy');t.infect(good);for(let i=0;i<3;i++)t.attack(good);assert.equal(good.state,'healthy');
  $('rest').onclick();assert.equal(c.state,'healthy');$('water').onclick();assert.equal(t.charges().water,1);
  for(const z of t.zones()){z.viruses=[];for(const c of z.cells)c.state='healthy'}
@@ -53,6 +53,19 @@ return {api:window.testAPI,$:document.getElementById.bind(document),window,math}
  for(let i=0;i<6;i++){t.select(i);t.draw(1)}
  console.log('Region and strain checks PASS: cell counts, splitter, cloaked, heart pulse, rupture costs.');
 }
+{
+ const {api:t,$}=build(12);$('action').onclick();const zones=t.zones();
+ for(const z of zones){z.viruses=[];for(const c of z.cells)if(c.state==='infected')c.state='healthy';for(const c of z.cells)if(c.state==='latent')c.activationAt=1e9}
+ const v=(x,y,kind)=>({x,y,vx:0,vy:0,r:9,angle:0,life:0,grace:99,original:false,kind});
+ zones[1].viruses=[v(200,200,'standard'),v(600,300,'splitter'),v(450,400,'cloaked')];zones[2].viruses=[v(450,100,'standard')];
+ const sick=zones[1].cells.find(c=>c.state==='healthy');t.infect(sick);
+ t.select(1);$('antibody').onclick();assert.equal(t.charges().antibody,1);assert(zones[1].antibodies.length>0);assert.equal(zones[2].antibodies.length,0);
+ for(let i=0;i<120;i++){t.tick(.05);t.draw(i)}
+ assert.equal(zones[1].viruses.length,0);assert.equal(zones[2].viruses.length,1);assert.equal(sick.state,'infected');assert.equal(sick.hits,0);assert.equal(t.score(),0);assert.equal(t.stats().destroyed,0);
+ for(let i=0;i<100;i++)t.tick(.05);assert.equal(zones[1].antibodies.length,0);
+ $('antibody').onclick();$('antibody').onclick();assert.equal(t.charges().antibody,0);$('reset').onclick();assert.equal(t.charges().antibody,2);assert(t.zones().every(z=>!z.antibodies.length));
+ console.log('Antibody checks PASS: one region only, all strains, cells untouched, no points, expiry, charges, reset.');
+}
 function run(seed,cps,delay,aim,remedies){
  const {api:t,$,math}=build(seed);$('action').onclick();let next=delay,step=.1,idle=0;
  while(t.phase()==='running'&&t.elapsed()<300){
@@ -63,6 +76,7 @@ function run(seed,cps,delay,aim,remedies){
     let danger=t.zones().reduce((n,z)=>n+z.viruses.length+z.cells.filter(c=>c.state==='infected').length,0);
     if(t.charges().soup&&t.health()<78)$('soup').onclick();
     if(t.charges().rest&&t.health()<72)$('rest').onclick();
+    if(t.charges().antibody&&t.zones()[t.selected()].viruses.length>=5&&!t.zones()[t.selected()].antibodies.length)$('antibody').onclick();
     if(t.charges().water&&danger>18&&Number($('waterSub').textContent.includes('Slowed'))===0)$('water').onclick();
    }
    if(cps&&t.elapsed()>=next){next+=1/cps;
