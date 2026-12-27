@@ -2,13 +2,15 @@
 
 An original arcade clicker in which the player contains spreading infections across a stylized body map and live microscopic scopes.
 
-## v0.1
+## v0.2
 
 - Six selectable body regions; infections keep evolving in the background.
-- Click virus particles to destroy them. Three hits neutralize an infected cell before its rupture.
-- Uncontained cells release additional virus particles and infections can spread to other regions.
+- Incubating sites are seeded into all six regions at the start and activate on independent timers. Dashed rings and countdowns identify sites before activation. There are no externally scripted enemy waves.
+- Click/tap viruses to destroy them. Three hits neutralize an active infected cell before it ruptures. Rupture releases three particles; large outbreaks can spread to other regions.
+- All sites, including incubating cells, must clear, followed by an eight-second containment scan.
 - Limited-use soup, water and rest power-ups.
-- Score, health, infection indicator, pause, restart, win and loss states.
+- Points reward destroyed viruses and neutralized cells. New infections, ruptures and cross-region spread penalize the score; victory rewards health preservation.
+- Fixed Space-to-pause behavior after using a button; responsive desktop viewport, arm marker alignment and mobile layout.
 - Dependency-free HTML5 Canvas, keyboard and touch support.
 
 Open `index.html` directly in a browser, or serve the repository using a static web host such as GitHub Pages.
@@ -17,6 +19,10 @@ The visual direction is a restrained, phosphor-green clinical scope. Biological 
 
 ## Controls
 
-- Select a body map hotspot or a region button (keys 1–6).
-- Click/tap viruses and infected cells.
+- Select a body map hotspot or a region button (keys 1–6). Region counts show active / incubating sites.
+- Click/tap viruses and active infected cells. Dashed incubating cells cannot be neutralized until they activate.
 - Use the remedy buttons when needed; Space or Pause suspends the outbreak.
+
+## Logic and pacing tests
+
+Run `node tests/logic.cjs` from the repository root. The dependency-free test harness exercises state transitions, viral multiplication, scoring, remedies, pause and reset, then runs 960 seeded simulated rounds at various action rates, delays and aim accuracies. Switching regions consumes an action. These are approximate gameplay benchmarks, not substitutes for human playtesting.
