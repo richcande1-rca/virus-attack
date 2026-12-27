@@ -83,7 +83,7 @@ return {api:window.testAPI,$:document.getElementById.bind(document),window,math}
  const saved={'virus-attack-best':'5410'};let {api:t,$}=build(12,saved);
  assert.equal(t.level().name,'Acute');assert.equal(saved['virus-attack-best-acute'],'5410');assert.equal($('levels').hidden,false);
  const wake=key=>{t.setLevel(key);$('action').onclick();const z=t.zones()[4],c=z.cells.find(c=>c.state==='latent');
-  const l=t.level();assert(t.zones().flatMap(z=>z.cells).filter(c=>c.state==='latent').every(c=>c.activationAt<=l.latentMax));
+  const l=t.level();assert.equal($('levelScore').textContent,' · '+l.name.toUpperCase());assert(t.zones().flatMap(z=>z.cells).filter(c=>c.state==='latent').every(c=>c.activationAt<=l.latentMax));
   c.activationAt=0;t.tick(.001);assert.equal(z.viruses.length,l.shed);z.viruses=[];
   c.age=l.rupture-.1;t.tick(.05);assert.equal(c.state,'infected');t.tick(.1);assert.equal(c.state,'dead');
   t.setLevel('mild');assert.equal(t.level(),l);
