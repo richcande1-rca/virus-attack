@@ -75,9 +75,9 @@ return {api:window.testAPI,$:document.getElementById.bind(document),window,math}
  $('soup').onclick();const before=t.score();t.setHealth(.001);t.tick(1);assert.equal(t.phase(),'lost');
  const report=$('report');assert.equal(report.hidden,false);assert(report.innerHTML.includes('LUNGS · WORST HIT</td><td>1</td><td>1</td>'));assert(report.innerHTML.includes('Accuracy 75%'));assert(report.innerHTML.includes('Soup 1 · Water 0'));
  assert.equal(t.score(),before+Math.min(300,5));assert.equal(saved['virus-attack-best-acute'],String(t.score()));
- $('mute').onclick();assert.equal(saved['virus-attack-muted'],'1');assert.equal($('mute').textContent,'SOUND OFF');$('mute').onclick();assert.equal(saved['virus-attack-muted'],'0');
+ $('mute').onclick();assert.equal(saved['virus-attack-muted'],'1');assert.equal($('muteState').textContent,' OFF');assert.equal(saved['virus-attack-music-off'],undefined);$('mute').onclick();assert.equal(saved['virus-attack-muted'],'0');$('music').onclick();assert.equal(saved['virus-attack-music-off'],'1');assert.equal($('musicState').textContent,' OFF');assert.equal($('muteState').textContent,' ON');$('music').onclick();assert.equal(saved['virus-attack-music-off'],'0');
  $('action').onclick();assert.equal(report.hidden,true);assert.equal(t.stats().shots,0);assert(t.zones().every(z=>!z.saved&&!z.ruptures));
- console.log('Report and sound checks PASS: region figures, accuracy, power-ups, best score, score unchanged, mute remembered, silent without Web Audio.');
+ console.log('Report and sound checks PASS: region figures, accuracy, power-ups, best score, score unchanged, separate music and sound settings remembered, silent without Web Audio.');
 }
 {
  const saved={'virus-attack-best':'5410'};let {api:t,$}=build(12,saved);

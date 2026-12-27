@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Virus Attack! — v0.9</title>
+<title>Virus Attack! — v0.9.1</title>
 <style>
 :root{color-scheme:dark;--bg:#080d0a;--panel:#101a14;--line:#43584a;--ink:#c1d0b0;--dim:#82947f;--amber:#d7a358;--red:#d77754;font-family:"Courier New",monospace}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at center,#17241a,var(--bg) 66%);color:var(--ink);min-height:100svh}button{font:inherit;color:inherit;cursor:pointer;background:#142019;border:1px solid var(--line);border-radius:3px}button:hover:not(:disabled),button:focus-visible{border-color:var(--ink);background:#25382a;outline:none}button:disabled{opacity:.4;cursor:default}button:active:not(:disabled){transform:translateY(1px)}.shell{max-width:1500px;padding:18px;margin:auto}.top{display:flex;gap:24px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 3px 16px}.brand{letter-spacing:.11em;font-size:clamp(17px,2.4vw,30px);font-weight:700;white-space:nowrap}.version{font-size:10px;color:var(--dim);font-weight:400;letter-spacing:normal}.stat{flex:1;max-width:250px;min-width:85px}.statline{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.08em;white-space:nowrap}.track{height:7px;margin-top:7px;border:1px solid var(--line);background:#080d0a}.fill{height:100%;width:100%;background:#a8c19c;transition:width .2s}#infectionBar{background:var(--amber);width:0}.number{font-size:23px;letter-spacing:.05em}.top button{padding:8px 10px;font-size:12px}.board{display:grid;grid-template-columns:minmax(222px,25%) minmax(0,1fr);gap:12px;margin-top:12px}.panel{border:1px solid var(--line);background:linear-gradient(135deg,#121e16,#080e0a);border-radius:5px;overflow:hidden;position:relative}.panelhead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;color:var(--dim)}.panelhead strong{color:var(--ink);font-size:13px;font-weight:normal}.bodymap{display:block;width:100%;height:auto;max-width:252px;margin:0 auto;aspect-ratio:248/430;cursor:pointer}.region-list{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;padding:8px 10px 12px}.region{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 8px;font-size:11px;letter-spacing:.04em}.region .dot{width:7px;height:7px;background:#708d6c;border-radius:50%;flex:none}.region .count{margin-left:auto;color:var(--dim)}.region.active{border-color:#b5c7a3;background:#253429}.region.hot .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}.region.hot .count{color:var(--amber)}.scope{display:flex;flex-direction:column}.scopehead{color:var(--ink)}.scopehead #localCount{color:var(--amber);font-size:11px}.field{position:relative;flex:1;min-height:300px;overflow:hidden;background:#070c09;display:flex;align-items:center;justify-content:center}.field:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.11) 3px 4px);opacity:.7}.field canvas{width:100%;height:auto;aspect-ratio:900/560;display:block;cursor:crosshair;touch-action:none}.overlay{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;background:rgba(5,10,7,.74);padding:18px}.overlay[hidden]{display:none}.overlay h1{font-size:clamp(19px,3vw,34px);letter-spacing:.12em;margin:0 0 9px}.overlay p{max-width:440px;line-height:1.6;color:#a5b59b;font-size:13px;margin:0 auto 20px}.overlay button{padding:12px 20px;border:1px solid #a0b78c;letter-spacing:.15em;justify-self:center}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-top:1px solid var(--line)}.power{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;text-align:left;padding:10px 8px;min-width:0}.power .symbol{font-size:23px;opacity:.85}.power .name{display:block;font-size:12px;letter-spacing:.08em}.power small{display:block;font-size:10px;color:var(--dim);margin-top:4px}.power.ready{border-color:#849b73}.status{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--dim);padding:12px 0;line-height:1.5}.status strong{font-weight:normal;color:var(--ink)}.alert{color:var(--amber)!important}.help{font-size:11px;color:var(--dim);line-height:1.5}
@@ -67,7 +67,7 @@ body{background:radial-gradient(ellipse at 50% 35%,#1a2317 0%,#080d08 72%)}
 .field.reporting .overlay{background:rgba(5,10,7,.9);align-content:safe center;overflow:auto;padding:10px}
 .field.reporting .overlay p{margin-bottom:10px}
 .field.reporting .overlay h1{font-size:clamp(18px,2.2vw,28px)}
-@media(max-width:760px){.field.reporting canvas{position:absolute;inset:0}.field.reporting .overlay{position:relative;width:100%}.report th,.report td{padding:4px 5px}.brand{order:-2;width:auto;flex:1 0 60%}#mute{order:-1}}
+@media(max-width:760px){.field.reporting canvas{position:absolute;inset:0}.field.reporting .overlay{position:relative;width:100%}.report th,.report td{padding:4px 5px}.brand{order:-2;width:auto;flex:1 0 60%}}
 .field.reporting .overlay p{max-width:640px}
 @media(min-width:761px) and (max-height:720px){.field.reporting .overlay{padding:4px 10px}.field.reporting .overlay h1{font-size:18px;margin-bottom:4px}.field.reporting .overlay p{font-size:12px;line-height:1.35;margin-bottom:5px}.report{margin-bottom:6px;font-size:11px}.report table{margin-bottom:4px}.report th,.report td{padding:1px 8px}.report div{line-height:1.45}.field.reporting .overlay button{padding:6px 16px}}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(520px,100%);margin:0 auto 18px}
@@ -83,16 +83,22 @@ body{background:radial-gradient(ellipse at 50% 35%,#1a2317 0%,#080d08 72%)}
 @media(max-width:1000px){.version{display:inline-block;vertical-align:middle;line-height:1.3}#levelPhone{display:block}#levelScore{display:none}}
 @media(min-width:761px) and (max-width:1000px){.top{gap:12px}}
 @media(max-width:760px){.brand{font-size:20px}}
+.audio{display:flex;gap:8px}
+.audio button.off{color:var(--dim)}
+@media(max-width:1150px){.audio{gap:5px}.audio .state{display:none}.audio button.off{text-decoration:line-through}}
+@media(max-width:760px){.audio{order:-1;gap:4px}.top .audio button{padding:6px 4px;font-size:10px}.brand{flex:1 0 50%}}
+@media(min-width:761px) and (max-width:860px){.top{gap:9px}.top button{padding:8px 6px;font-size:11px}}
+@media(max-width:380px){.brand{font-size:17px}.version{font-size:9px}.brand .version{letter-spacing:0}}
 </style>
 </head>
 <body>
 <main class="shell">
 <header class="top">
-<div class="brand">VIRUS ATTACK! <span class="version">v0.9<span class="leveltag" id="levelPhone"></span></span></div>
+<div class="brand">VIRUS ATTACK! <span class="version">v0.9.1<span class="leveltag" id="levelPhone"></span></span></div>
 <div class="stat"><div class="statline"><span>HEALTH</span><strong id="health">100%</strong></div><div class="track"><div class="fill" id="healthBar"></div></div></div>
 <div class="stat"><div class="statline"><span>INFECTION</span><strong id="infection">0%</strong></div><div class="track"><div class="fill" id="infectionBar"></div></div></div>
 <div><div class="statline"><span>SCORE<span class="leveltag" id="levelScore"></span></span></div><strong id="score" class="number">0000</strong></div>
-<button id="mute" aria-pressed="false">SOUND ON</button><button id="pause" aria-label="Pause game">PAUSE</button><button id="reset">RESET</button>
+<div class="audio"><button id="music">MUSIC<span class="state" id="musicState"> ON</span></button><button id="mute">SOUND<span class="state" id="muteState"> ON</span></button></div><button id="pause" aria-label="Pause game">PAUSE</button><button id="reset">RESET</button>
 </header>
 <div class="board">
 <section class="panel bodypanel"><div class="panelhead"><strong>BODY OVERVIEW</strong><span id="hotCount">0 ALERTS</span></div><div class="mapframe"><canvas id="body" class="bodymap" width="496" height="860" aria-label="Interactive body map; use region buttons to select"></canvas></div><div class="region-list" id="regions"></div></section>
@@ -150,16 +156,62 @@ const level=()=>LEVELS[levelKey];
 function activationQuantile(u){let lo=0,hi=1;for(let n=0;n<18;n++){const m=(lo+hi)/2;if(.52*m+.48*m**4<u)lo=m;else hi=m}return (lo+hi)/2}
 // Small per-device settings. Storage can be unavailable, so failures are ignored.
 const store={get(k){try{return window.localStorage.getItem("virus-attack-"+k)}catch{return null}},set(k,v){try{window.localStorage.setItem("virus-attack-"+k,v)}catch{}}};
+// Original generative score in A minor at 100 bpm, in four layers: drone, pads
+// with sparse high notes, a synth pulse, and a tense upper layer. Every change
+// is given an explicit time, so it can also be rendered offline.
+const MUSIC_STEP=.3;
+function createMusic(ac,out){
+ const gain=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g};
+ const filter=(type,f,q,to)=>{const n=ac.createBiquadFilter();n.type=type;n.frequency.value=f;n.Q.value=q;n.connect(to);return n};
+ const osc=(type,f,detune,to)=>{const o=ac.createOscillator();o.type=type;o.frequency.value=f;o.detune.value=detune;o.connect(to);return o};
+ const bus=gain(1,out),echo=ac.createDelay(1);echo.delayTime.value=.45;
+ const damp=filter("lowpass",1700,.3,gain(.5,bus));echo.connect(damp);damp.connect(gain(.45,echo));
+ const drone=gain(0,filter("lowpass",300,.5,bus)),pads=filter("lowpass",900,.4,gain(1,bus));pads.connect(gain(.35,echo));
+ const pulseTone=filter("lowpass",240,5,bus);pulseTone.connect(gain(.18,echo));
+ const upper=gain(0,filter("highpass",520,.5,filter("lowpass",2400,.5,bus))),shiver=gain(.6,upper);
+ const held=[osc("sawtooth",55,-6,gain(.5,drone)),osc("sawtooth",55,7,gain(.5,drone)),osc("triangle",110,0,gain(.7,drone)),osc("triangle",165,4,gain(.25,drone)),
+  osc("sawtooth",659.3,-5,shiver),osc("sawtooth",698.5,6,shiver),osc("triangle",987.8,0,shiver)];
+ const wobble=osc("sine",5,0,gain(.4,shiver.gain));held.forEach(o=>o.start());wobble.start();
+ const CHORDS=[[220,261.6,329.6,493.9],[174.6,220,261.6,329.6],[146.8,220,293.7,349.2],[164.8,220,246.9,329.6]],ROOTS=[110,87.3,73.4,82.4];
+ const AIR={3:659.3,10:987.8,17:880,22:1318.5,27:784};
+ function note(type,f,detune,t,length,level,attack,to){
+  const g=ac.createGain(),o=osc(type,f,detune,g);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(level,t+attack);g.gain.setTargetAtTime(0,t+Math.max(attack,length*.6),length*.16);g.connect(to);o.start(t);o.stop(t+length*1.7);
+ }
+ let n=0;
+ return {
+  begin(t){n=0;bus.gain.cancelScheduledValues(t);bus.gain.setTargetAtTime(1,t,.3);drone.gain.cancelScheduledValues(t);drone.gain.setTargetAtTime(.075,t,1.6);held.forEach(o=>{o.detune.cancelScheduledValues(t);o.detune.setTargetAtTime(o.home??=o.detune.value,t,.05)})},
+  level(t,v){bus.gain.setTargetAtTime(v,t,.35)},
+  // tension follows the outbreak, danger follows falling health; both 0 to 1.
+  step(t,tension,danger){
+   const chord=Math.floor(n/16)%4,at=n%16;
+   if(at===0)CHORDS[chord].forEach((f,i)=>{note("triangle",f,-6,t,5.4,.036,1.7,pads);note("sawtooth",f,7,t+.05*i,5.4,.011,2.1,pads)});
+   if(AIR[n%32])note("sine",AIR[n%32],0,t,1.6,.03*(1-.5*tension),.25,echo);
+   if(tension>.04){
+    const accent=at%8===0?1:at%8===3||at%8===6?.8:.45,f=ROOTS[chord]*(at%8===6?2:1),hit=(.05+.17*tension)*accent;
+    pulseTone.frequency.setValueAtTime(260+1500*tension*accent,t);pulseTone.frequency.setTargetAtTime(170+260*tension,t+.02,.09);
+    note("sawtooth",f,0,t,.26,hit,.008,pulseTone);note("square",f,-9,t,.2,hit*.35,.008,pulseTone);
+    if(tension>.55)note("sawtooth",f,5,t+MUSIC_STEP/2,.14,hit*.5,.008,pulseTone);
+   }
+   upper.gain.setTargetAtTime(.034*danger,t,.9);n++;
+  },
+  end(t,how){
+   upper.gain.setTargetAtTime(0,t,.4);
+   if(how==="won"){[220,277.2,329.6,493.9,659.3].forEach((f,i)=>note("triangle",f,i%2?5:-5,t+.12*i,6.5,.045,1.1,pads));drone.gain.setTargetAtTime(0,t+3,1.6)}
+   else if(how==="lost"){held.slice(0,4).forEach(o=>{o.detune.cancelScheduledValues(t);o.detune.setTargetAtTime(-1500,t,1.6)});[220,233.1,311.1].forEach(f=>note("sawtooth",f,0,t,3.4,.03,.05,pads));drone.gain.setTargetAtTime(0,t+2.4,1.1)}
+   else drone.gain.setTargetAtTime(0,t,.5);
+  }
+ };
+}
 // All sound is synthesised; there are no audio files. Without Web Audio, or
 // before the first click, every call does nothing.
 const sound=(()=>{
  const AC=window.AudioContext||window.webkitAudioContext;
- let ac=null,master,hum,noise,muted=store.get("muted")==="1",lastThud=-1;
+ let ac=null,master,hum,noise,score,musicBus,musicOff=store.get("music-off")==="1",nextStep=0,was="ready",muted=store.get("muted")==="1",lastThud=-1;
  function unlock(){
   if(!AC)return;
   if(!ac){
    ac=new AC();master=ac.createGain();master.gain.value=muted?0:.7;
-   const limit=ac.createDynamicsCompressor();master.connect(limit);limit.connect(ac.destination);
+   const limit=ac.createDynamicsCompressor();master.connect(limit);limit.connect(ac.destination);musicBus=ac.createGain();musicBus.gain.value=musicOff?0:.6;musicBus.connect(limit);score=createMusic(ac,musicBus);
    noise=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
    hum=ac.createGain();hum.gain.value=0;hum.connect(master);
    for(const [f,g] of [[82,.5],[110.4,.35],[164.6,.12]]){const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;v.gain.value=g;o.connect(v);v.connect(hum);o.start()}
@@ -187,6 +239,22 @@ const sound=(()=>{
   hum(on){if(ac)hum.gain.setTargetAtTime(on?.075:0,ac.currentTime,.4)},
   toggle(){muted=!muted;store.set("muted",muted?"1":"0");unlock();if(ac)master.gain.setTargetAtTime(muted?0:.7,ac.currentTime,.02);return muted},
   muted:()=>muted,
+  // Called every frame: follows the round and schedules notes just ahead.
+  music(phase,tension,danger){
+   if(!ac)return;const now=ac.currentTime;
+   if(phase!==was){
+    if(phase==="running"&&was!=="paused"){score.begin(now);nextStep=now+.1}
+    else if(phase==="running")score.level(now,1);
+    else if(phase==="paused")score.level(now,.35);
+    else score.end(now,phase);
+    was=phase;
+   }
+   if(phase!=="running"&&phase!=="paused")return;
+   if(nextStep<now)nextStep=now+.05;
+   while(nextStep<now+.25){if(!musicOff)score.step(nextStep,phase==="paused"?0:tension,phase==="paused"?0:danger);nextStep+=MUSIC_STEP}
+  },
+  toggleMusic(){musicOff=!musicOff;store.set("music-off",musicOff?"1":"0");unlock();if(ac)musicBus.gain.setTargetAtTime(musicOff?0:.6,ac.currentTime,.12);return musicOff},
+  musicOff:()=>musicOff,
   // Silence everything while the tab is in the background.
   background(hidden){if(ac)hidden?ac.suspend():ac.resume()}
  };
@@ -194,6 +262,13 @@ const sound=(()=>{
 // Before v0.8 there was one level, now called Acute; keep its best score.
 if(store.get("best")!==null&&store.get("best-acute")===null)store.set("best-acute",store.get("best"));
 if(Object.hasOwn(LEVELS,store.get("level")||""))levelKey=store.get("level");
+let tension=0;
+// The score rises with active viruses and cells, and with health below 55%.
+function playMusic(dt){
+ const active=phase==="running"?zones.reduce((a,z)=>a+regionAlert(z),0):0;
+ tension+=(clamp((active-2)/38,0,1)-tension)*Math.min(1,dt*.6);
+ sound.music(phase,tension,clamp((55-health)/40,0,1));
+}
 const HEART_BELOW=50;
 function heartbeatSound(dt){
  if(health>=HEART_BELOW||health<=0){heartIn=0;return}
@@ -375,8 +450,8 @@ $("action").onclick=()=>{if(phase==="won"||phase==="lost"){initialize();start()}
 $("soup").onclick=()=>{if(phase!=="running"||!charges.soup)return;charges.soup--;health=clamp(health+18,0,100);setMessage("SOUP POWER-UP: HEALTH RESTORED");updateUI()};
 $("water").onclick=()=>{if(phase!=="running"||!charges.water)return;charges.water--;slowed+=12;setMessage("WATER POWER-UP: SPREAD SLOWED");updateUI()};
 $("rest").onclick=()=>{if(phase!=="running"||!charges.rest)return;charges.rest--;let regenerated=0;for(let z of zones)for(let c of z.cells)if(c.state==="dead"){c.state="healthy";c.age=0;c.hits=0;regenerated++}health=clamp(health+5,0,100);setMessage("REST POWER-UP: "+regenerated+" CELLS REGENERATED");updateUI()};
-const showMute=()=>{$("mute").textContent=sound.muted()?"SOUND OFF":"SOUND ON";$("mute").setAttribute("aria-pressed",String(sound.muted()))};
-$("mute").onclick=()=>{sound.toggle();showMute()};showMute();
+const showAudio=()=>{for(const [id,off] of [["mute",sound.muted()],["music",sound.musicOff()]]){$(id+"State").textContent=off?" OFF":" ON";$(id).classList.toggle("off",off);$(id).setAttribute("aria-pressed",String(!off));$(id).title=(id==="mute"?"Sound effects ":"Music ")+(off?"off":"on")}};
+$("mute").onclick=()=>{sound.toggle();showAudio()};$("music").onclick=()=>{sound.toggleMusic();showAudio()};showAudio();
 document.addEventListener?.("visibilitychange",()=>sound.background(document.hidden));
 $("antibody").onclick=()=>{if(phase!=="running"||!charges.antibody)return;charges.antibody--;const z=zones[selected];for(let i=0;i<ANTIBODY_COUNT;i++){const a=(i+rnd(0,.8))/ANTIBODY_COUNT*Math.PI*2,x=W/2+Math.cos(a)*W*.46,y=H/2+Math.sin(a)*H*.45;z.antibodies.push({x,y,vx:-Math.cos(a)*90,vy:-Math.sin(a)*90,angle:rnd(0,6.28),spin:i%2?1:-1,age:0,latch:0,target:null})}sound.shimmer();setMessage("ANTIBODIES RELEASED: "+z.name.toUpperCase());updateUI()};
 // ---- Living body: decoration on the map only. It reads the round's state, never
@@ -624,7 +699,7 @@ function draw(t){
  }
  drawBody(t)
 }
-let uiTime=0;function frame(ms){let dt=last?Math.min(.08,(ms-last)/1000):0;last=ms;if(phase==="running")tick(dt);uiTime+=dt;if(uiTime>=.12){updateUI();uiTime=0}draw(ms/1000);requestAnimationFrame(frame)}
+let uiTime=0;function frame(ms){let dt=last?Math.min(.08,(ms-last)/1000):0;last=ms;if(phase==="running")tick(dt);playMusic(dt);uiTime+=dt;if(uiTime>=.12){updateUI();uiTime=0}draw(ms/1000);requestAnimationFrame(frame)}
 initialize();requestAnimationFrame(frame);
 })();
 </script>
