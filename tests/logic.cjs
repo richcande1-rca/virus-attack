@@ -106,6 +106,19 @@ return {api:window.testAPI,$:document.getElementById.bind(document),window,math}
  show(1);assert(t.stain()[4]>.3);show(3.5);assert.equal(t.stain()[4],0);
  console.log('Living body checks PASS: map changes nothing in the game, stain follows the outbreak, holds on pause, fades on recovery.');
 }
+{
+ const {api:t,$,window}=build(12);const press=(key,more={})=>window.handlers.keydown({key,code:'',repeat:false,preventDefault(){},...more});
+ $('field').getBoundingClientRect=()=>({left:100,top:50,width:900,height:560});
+ const put=()=>{t.zones()[2].viruses=[{x:300,y:200,vx:0,vy:0,r:9,angle:0,life:0,grace:99,original:false,kind:'standard'}]};
+ const left=()=>t.zones()[2].viruses.length;
+ window.handlers.pointermove({clientX:400,clientY:250});put();press('z');assert.equal(left(),1);assert.equal(t.stats().shots,0);
+ $('action').onclick();put();press('3');assert.equal(t.selected(),2);press('z');assert.equal(left(),0);assert.equal(t.stats().shots,1);
+ put();press('z',{repeat:true});press('z',{ctrlKey:true});assert.equal(left(),1);assert.equal(t.stats().shots,1);press('Z');assert.equal(left(),0);
+ put();window.handlers.pointermove({clientX:20,clientY:250});press('z');assert.equal(left(),1);assert.equal(t.stats().shots,2);
+ for(const [key,power] of [['q','soup'],['w','water'],['e','rest'],['r','antibody']]){press(key,{ctrlKey:true});press(key,{repeat:true});assert.equal(t.charges()[power],2);press(key);assert.equal(t.charges()[power],1)}
+ $('pause').onclick();press('q');assert.equal(t.charges().soup,1);window.handlers.pointermove({clientX:400,clientY:250});press('z');assert.equal(t.stats().shots,2);
+ console.log('Key checks PASS: Z fires at the pointer once per press, also right after changing region; power-up keys; browser shortcuts, holds and pause ignored.');
+}
 function run(seed,cps,delay,aim,remedies){
  const {api:t,$,math}=build(seed);$('action').onclick();let next=delay,step=.1,idle=0;
  while(t.phase()==='running'&&t.elapsed()<300){
