@@ -2,6 +2,14 @@
 
 An original arcade clicker in which the player contains spreading infections across a stylized body map and live microscopic scopes.
 
+## v0.4 — Escalating containment
+
+- All 36 latent sites are still assigned at the start. A jittered, smoothly increasing activation density concentrates more deadlines toward the finale without scripted waves or new sites.
+- Successful hits and virus destruction always award visible points. Penalties stop at zero; there is no hidden debt.
+- Original infection sites yield a larger reward for rapid containment. Secondary infections offer smaller recovery rewards; re-infecting a cleared cell cannot earn another original-site bonus.
+- Victory awards a separate containment bonus for preserved health, saved original sites and limited spread/ruptures. A capped recovery credit recognizes progress even in a lost round.
+- The v0.3 artwork, hit radii, virus replication, power-ups and health mechanics are unchanged.
+
 ## v0.3 — Clinical scope visual upgrade
 
 - Original detailed anatomical scan, translucent host-cell and copper-red virus sprites.
@@ -33,4 +41,4 @@ The visual direction is a restrained, phosphor-green clinical scope. Biological 
 
 ## Logic and pacing tests
 
-Run `node tests/logic.cjs` from the repository root. The dependency-free test harness exercises state transitions, viral multiplication, scoring, remedies, pause and reset, then runs 960 seeded simulated rounds at various action rates, delays and aim accuracies. Switching regions consumes an action. These are approximate gameplay benchmarks, not substitutes for human playtesting.
+Run `node tests/logic.cjs` from the repository root. The dependency-free test harness exercises state transitions, viral multiplication, scoring, remedies, pause and reset, then runs 960 seeded simulated rounds at various action rates, delays and aim accuracies. Switching regions consumes an action. The harness reports time with no active targets, score ranges and win/loss rates. These are approximate gameplay benchmarks, not substitutes for human playtesting.
