@@ -2,6 +2,15 @@
 
 An original arcade clicker in which the player contains spreading infections across a stylized body map and live microscopic scopes.
 
+## v0.8 — Three levels
+
+- Choose Mild, Acute or Critical on the start screen. The choice is remembered on the device, and Reset returns to the start screen to change it.
+  - Mild: waking cells release no viruses.
+  - Acute: the v0.7 game, unchanged.
+  - Critical: infected cells rupture after 11 seconds instead of 14, and the last incubating cell wakes by 1:30 instead of 1:53.
+- Scoring rules are the same on every level. Each level keeps its own best score; an earlier best carries over to Acute.
+- The case report shows the level played.
+
 ## v0.7 — Sound and case report
 
 - Synthesised sound with no audio files: scope hum, virus pops, cell taps, rupture thuds (quieter for regions not in view), an antibody shimmer, and a heartbeat that starts below 50% health and quickens as it falls. The Sound button's setting is remembered on the device, and sound stops while the tab is in the background.
