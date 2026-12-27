@@ -90,7 +90,9 @@ const traits=[
  {label:"CALM · SPREADS SOONER",speed:.75,spillCount:7,spillTime:12},
  {label:"CALM · SPREADS SOONER",speed:.75,spillCount:7,spillTime:12}
 ].map(t=>({...DEFAULT_TRAIT,...t}));
-const BEAT_TIME=1.2, CLOAK_TIME=5;
+// An incubating cell releases one virus as it activates. SHED_GRACE is how long
+// (seconds) that virus drifts before it can infect a healthy cell.
+const BEAT_TIME=1.2, CLOAK_TIME=5, SHED_GRACE=1.15;
 // Heartbeat strength, 1 at the beat and fading to 0 before the next one.
 const heartbeat=()=>Math.max(0,1-(elapsed%BEAT_TIME)/.32)**2;
 // Cloaked viruses fade out and return. They can be hit at any time.
@@ -158,7 +160,7 @@ function tick(dt){
  for(let zi=0;zi<zones.length;zi++){
   let z=zones[zi],trait=z.trait;
   for(let c of z.cells){
-   if(c.state==="latent"&&elapsed>=c.activationAt){infect(c);setMessage("INFECTION ACTIVE: "+z.name.toUpperCase(),4);continue}
+   if(c.state==="latent"&&elapsed>=c.activationAt){infect(c);spawn(z,c.x,c.y,1);z.viruses.at(-1).grace=SHED_GRACE;setMessage("INFECTION ACTIVE: "+z.name.toUpperCase(),4);continue}
    if(c.state!=="infected")continue;
    c.age+=dt*rate;
    if(c.age>=RUPTURE_TIME){
