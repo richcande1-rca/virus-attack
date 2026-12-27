@@ -1,11 +1,11 @@
 const fs=require('fs'),assert=require('assert'),path=require('path');
 const source=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8').match(/<script>([\s\S]+)<\/script>/)[1];
-const injected=source.replace('initialize();requestAnimationFrame(frame);','initialize();window.testAPI={zones:()=>zones,phase:()=>phase,health:()=>health,score:()=>score,selected:()=>selected,charges:()=>charges,elapsed:()=>elapsed,quietFor:()=>quietFor,stats:()=>({...stats}),effects:()=>effects,penalize,containmentBonus,tick,attack,infect,select,setHealth:v=>health=v,updateUI,draw};requestAnimationFrame(frame);');
+const injected=source.replace('initialize();requestAnimationFrame(frame);','initialize();window.testAPI={zones:()=>zones,phase:()=>phase,health:()=>health,score:()=>score,selected:()=>selected,charges:()=>charges,elapsed:()=>elapsed,quietFor:()=>quietFor,stats:()=>({...stats}),effects:()=>effects,penalize,containmentBonus,tick,attack,infect,select,setLevel,level:()=>level(),setHealth:v=>health=v,updateUI,draw};requestAnimationFrame(frame);');
 const canvas=new Proxy({}, {get(o,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});if(k in o)return o[k];return ()=>{}},set(o,k,v){o[k]=v;return true}});
-class Element{constructor(){this.style={};this.classList={toggle(){}};this.handlers={};this.count={};this.hidden=false;this.disabled=false;this.children=[]}getContext(){return canvas}addEventListener(k,f){this.handlers[k]=f}appendChild(c){this.children.push(c)}querySelector(){return this.count}setAttribute(){}getBoundingClientRect(){return {left:0,top:0,width:900,height:560}}}
-function build(seed){let state=seed>>>0;const math=Object.create(Math);math.random=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296};
-const nodes=new Map();const document={getElementById(k){if(!nodes.has(k))nodes.set(k,new Element());return nodes.get(k)},createElement(){return new Element()},activeElement:{tagName:"BUTTON"}};
-const window={handlers:{},addEventListener(k,f){this.handlers[k]=f}};
+class Element{constructor(){this.style={};this.classes=new Set();this.classList={toggle:(k,on)=>{on?this.classes.add(k):this.classes.delete(k)}};this.handlers={};this.count={};this.hidden=false;this.disabled=false;this.children=[]}getContext(){return canvas}addEventListener(k,f){this.handlers[k]=f}appendChild(c){this.children.push(c)}querySelector(){return this.count}setAttribute(){}getBoundingClientRect(){return {left:0,top:0,width:900,height:560}}}
+function build(seed,storage){let state=seed>>>0;const math=Object.create(Math);math.random=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296};
+const nodes=new Map();const document={getElementById(k){if(!nodes.has(k)){const e=new Element();if(k==='field')e.parentElement=new Element();nodes.set(k,e)}return nodes.get(k)},createElement(){return new Element()},activeElement:{tagName:"BUTTON"}};
+const window={localStorage:storage&&{getItem:k=>storage[k]??null,setItem:(k,v)=>{storage[k]=String(v)}},handlers:{},addEventListener(k,f){this.handlers[k]=f}};
 new Function('document','window','Math','requestAnimationFrame',injected)(document,window,math,()=>{});
 return {api:window.testAPI,$:document.getElementById.bind(document),window,math}}
 {
@@ -74,10 +74,26 @@ return {api:window.testAPI,$:document.getElementById.bind(document),window,math}
  const d=z.cells.find(c=>c.state==='infected');d.age=13.999;t.tick(.01);assert.equal(z.ruptures,1);
  $('soup').onclick();const before=t.score();t.setHealth(.001);t.tick(1);assert.equal(t.phase(),'lost');
  const report=$('report');assert.equal(report.hidden,false);assert(report.innerHTML.includes('LUNGS · WORST HIT</td><td>1</td><td>1</td>'));assert(report.innerHTML.includes('Accuracy 75%'));assert(report.innerHTML.includes('Soup 1 · Water 0'));
- assert.equal(t.score(),before+Math.min(300,5));assert.equal(saved['virus-attack-best'],String(t.score()));
+ assert.equal(t.score(),before+Math.min(300,5));assert.equal(saved['virus-attack-best-acute'],String(t.score()));
  $('mute').onclick();assert.equal(saved['virus-attack-muted'],'1');assert.equal($('mute').textContent,'SOUND OFF');$('mute').onclick();assert.equal(saved['virus-attack-muted'],'0');
  $('action').onclick();assert.equal(report.hidden,true);assert.equal(t.stats().shots,0);assert(t.zones().every(z=>!z.saved&&!z.ruptures));
  console.log('Report and sound checks PASS: region figures, accuracy, power-ups, best score, score unchanged, mute remembered, silent without Web Audio.');
+}
+{
+ const saved={'virus-attack-best':'5410'};let {api:t,$}=build(12,saved);
+ assert.equal(t.level().name,'Acute');assert.equal(saved['virus-attack-best-acute'],'5410');assert.equal($('levels').hidden,false);
+ const wake=key=>{t.setLevel(key);$('action').onclick();const z=t.zones()[4],c=z.cells.find(c=>c.state==='latent');
+  const l=t.level();assert(t.zones().flatMap(z=>z.cells).filter(c=>c.state==='latent').every(c=>c.activationAt<=l.latentMax));
+  c.activationAt=0;t.tick(.001);assert.equal(z.viruses.length,l.shed);z.viruses=[];
+  c.age=l.rupture-.1;t.tick(.05);assert.equal(c.state,'infected');t.tick(.1);assert.equal(c.state,'dead');
+  t.setLevel('mild');assert.equal(t.level(),l);
+  t.setHealth(.0001);t.tick(1);assert.equal(t.phase(),'lost');assert.equal($('levels').hidden,true);assert($('report').innerHTML.includes('Level '+l.name));assert($('report').innerHTML.includes('Best on '+l.name));$('reset').onclick()};
+ for(const key of ['mild','critical','acute'])wake(key);
+ assert.equal(saved['virus-attack-best-acute'],'5410');assert('virus-attack-best-critical' in saved);
+ const frame=$('field').parentElement.classes;assert(frame.has('choosing'));$('action').onclick();assert(!frame.has('choosing'));
+ t.setHealth(.0001);t.tick(1);assert(frame.has('reporting')&&!frame.has('choosing'));$('action').onclick();assert(!frame.has('reporting')&&!frame.has('choosing'));$('reset').onclick();assert(frame.has('choosing'));
+ t.setLevel('critical');({api:t,$}=build(3,saved));assert.equal(t.level().name,'Critical');
+ console.log('Level checks PASS: releases, rupture time, incubation window, locked during play, separate bests, earlier best kept, level remembered.');
 }
 function run(seed,cps,delay,aim,remedies){
  const {api:t,$,math}=build(seed);$('action').onclick();let next=delay,step=.1,idle=0;
