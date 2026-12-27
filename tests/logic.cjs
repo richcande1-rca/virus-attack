@@ -1,6 +1,6 @@
 const fs=require('fs'),assert=require('assert'),path=require('path');
 const source=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8').match(/<script>([\s\S]+)<\/script>/)[1];
-const injected=source.replace('initialize();requestAnimationFrame(frame);','initialize();window.testAPI={zones:()=>zones,phase:()=>phase,health:()=>health,score:()=>score,selected:()=>selected,charges:()=>charges,elapsed:()=>elapsed,quietFor:()=>quietFor,stats:()=>({...stats}),effects:()=>effects,penalize,containmentBonus,tick,attack,infect,select,setLevel,level:()=>level(),setHealth:v=>health=v,updateUI,draw};requestAnimationFrame(frame);');
+const injected=source.replace('initialize();requestAnimationFrame(frame);','initialize();window.testAPI={zones:()=>zones,phase:()=>phase,health:()=>health,score:()=>score,selected:()=>selected,charges:()=>charges,elapsed:()=>elapsed,quietFor:()=>quietFor,stats:()=>({...stats}),effects:()=>effects,penalize,containmentBonus,tick,attack,infect,select,stain:()=>[...stain],setLevel,level:()=>level(),setHealth:v=>health=v,updateUI,draw};requestAnimationFrame(frame);');
 const canvas=new Proxy({}, {get(o,k){if(k==='createRadialGradient')return ()=>({addColorStop(){}});if(k in o)return o[k];return ()=>{}},set(o,k,v){o[k]=v;return true}});
 class Element{constructor(){this.style={};this.classes=new Set();this.classList={toggle:(k,on)=>{on?this.classes.add(k):this.classes.delete(k)}};this.handlers={};this.count={};this.hidden=false;this.disabled=false;this.children=[]}getContext(){return canvas}addEventListener(k,f){this.handlers[k]=f}appendChild(c){this.children.push(c)}querySelector(){return this.count}setAttribute(){}getBoundingClientRect(){return {left:0,top:0,width:900,height:560}}}
 function build(seed,storage){let state=seed>>>0;const math=Object.create(Math);math.random=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296};
@@ -94,6 +94,17 @@ return {api:window.testAPI,$:document.getElementById.bind(document),window,math}
  t.setHealth(.0001);t.tick(1);assert(frame.has('reporting')&&!frame.has('choosing'));$('action').onclick();assert(!frame.has('reporting')&&!frame.has('choosing'));$('reset').onclick();assert(frame.has('choosing'));
  t.setLevel('critical');({api:t,$}=build(3,saved));assert.equal(t.level().name,'Critical');
  console.log('Level checks PASS: releases, rupture time, incubation window, locked during play, separate bests, earlier best kept, level remembered.');
+}
+{
+ const {api:t,$,math}=build(12);$('action').onclick();const zones=t.zones();for(const z of zones){z.viruses=[];for(const c of z.cells)if(c.state!=='healthy')c.state='healthy'}
+ const v={x:450,y:280,vx:0,vy:0,r:9,angle:0,life:0,grace:99,original:false,kind:'standard'};zones[4].viruses=Array.from({length:15},()=>({...v}));
+ let clock=1;const show=s=>{for(let i=0;i<s*20;i++){clock+=.05;t.draw(clock)}};
+ const state=JSON.stringify([zones,t.score(),t.health(),t.elapsed()]);const real=math.random;math.random=()=>{throw Error('map used the gameplay random numbers')};
+ show(3);math.random=real;assert.equal(JSON.stringify([zones,t.score(),t.health(),t.elapsed()]),state);
+ assert(t.stain()[4]>.6);assert.equal(t.stain()[0],0);const peak=t.stain()[4];
+ $('pause').onclick();zones[4].viruses=[];show(2);assert.equal(t.stain()[4],peak);$('action').onclick();
+ show(1);assert(t.stain()[4]>.3);show(3.5);assert.equal(t.stain()[4],0);
+ console.log('Living body checks PASS: map changes nothing in the game, stain follows the outbreak, holds on pause, fades on recovery.');
 }
 function run(seed,cps,delay,aim,remedies){
  const {api:t,$,math}=build(seed);$('action').onclick();let next=delay,step=.1,idle=0;

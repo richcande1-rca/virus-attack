@@ -2,6 +2,13 @@
 
 An original arcade clicker in which the player contains spreading infections across a stylized body map and live microscopic scopes.
 
+## v0.9 — Living body
+
+- The body map is alive: a heartbeat glow, breathing lungs and faint circulation along the main vessels. Below 50% health the pulse quickens with the heartbeat sound, and breathing speeds up.
+- Amber rings and a warm stain spread from infected regions in proportion to the outbreak, then fade back to green over about four seconds once nothing there is active.
+- The motion freezes when the game is paused or lost. Devices set to reduce motion get a still map with the amber stain only.
+- Decoration only: gameplay, scoring and difficulty are unchanged.
+
 ## v0.8.1 — Level display
 
 - The current level is shown beside the score, or with the version number on phones and narrow windows.
