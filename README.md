@@ -2,6 +2,13 @@
 
 An original arcade clicker in which the player contains spreading infections across a stylized body map and live microscopic scopes.
 
+## v0.10 — Darkfield visual overhaul
+
+- New high-detail anatomical scan and three-dimensional tissue texture, with animated organ movement, circulation, and a slow scanning light.
+- A restrained unified darkfield instrument, multilayer optical depth, cell infection filaments, capsid fragments and a distinct neutralization pulse.
+- Switching regions creates a short optical zoom in the background only. Target centers, hit radii, all input, scoring, timings, difficulties and the adaptive music are unchanged.
+- Reduced-motion preference freezes decorative motion and disables transitions. New images have the original artwork as a fallback.
+
 ## v0.9.2 — Keys for touchpads
 
 - Z fires at the pointer, one shot per press, so a touchpad only has to steer.
