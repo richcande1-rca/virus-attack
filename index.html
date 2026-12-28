@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Virus Attack! — v1.0</title>
+<title>Virus Attack! — v1.1</title>
 <style>
 :root{color-scheme:dark;--bg:#080d0a;--panel:#101a14;--line:#43584a;--ink:#c1d0b0;--dim:#82947f;--amber:#d7a358;--red:#d77754;font-family:"Courier New",monospace}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at center,#17241a,var(--bg) 66%);color:var(--ink);min-height:100svh}button{font:inherit;color:inherit;cursor:pointer;background:#142019;border:1px solid var(--line);border-radius:3px}button:hover:not(:disabled),button:focus-visible{border-color:var(--ink);background:#25382a;outline:none}button:disabled{opacity:.4;cursor:default}button:active:not(:disabled){transform:translateY(1px)}.shell{max-width:1500px;padding:18px;margin:auto}.top{display:flex;gap:24px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 3px 16px}.brand{letter-spacing:.11em;font-size:clamp(17px,2.4vw,30px);font-weight:700;white-space:nowrap}.version{font-size:10px;color:var(--dim);font-weight:400;letter-spacing:normal}.stat{flex:1;max-width:250px;min-width:85px}.statline{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.08em;white-space:nowrap}.track{height:7px;margin-top:7px;border:1px solid var(--line);background:#080d0a}.fill{height:100%;width:100%;background:#a8c19c;transition:width .2s}#infectionBar{background:var(--amber);width:0}.number{font-size:23px;letter-spacing:.05em}.top button{padding:8px 10px;font-size:12px}.board{display:grid;grid-template-columns:minmax(222px,25%) minmax(0,1fr);gap:12px;margin-top:12px}.panel{border:1px solid var(--line);background:linear-gradient(135deg,#121e16,#080e0a);border-radius:5px;overflow:hidden;position:relative}.panelhead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.12em;color:var(--dim)}.panelhead strong{color:var(--ink);font-size:13px;font-weight:normal}.bodymap{display:block;width:100%;height:auto;max-width:252px;margin:0 auto;aspect-ratio:248/430;cursor:pointer}.region-list{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;padding:8px 10px 12px}.region{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 8px;font-size:11px;letter-spacing:.04em}.region .dot{width:7px;height:7px;background:#708d6c;border-radius:50%;flex:none}.region .count{margin-left:auto;color:var(--dim)}.region.active{border-color:#b5c7a3;background:#253429}.region.hot .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}.region.hot .count{color:var(--amber)}.scope{display:flex;flex-direction:column}.scopehead{color:var(--ink)}.scopehead #localCount{color:var(--amber);font-size:11px}.field{position:relative;flex:1;min-height:300px;overflow:hidden;background:#070c09;display:flex;align-items:center;justify-content:center}.field:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.11) 3px 4px);opacity:.7}.field canvas{width:100%;height:auto;aspect-ratio:900/560;display:block;cursor:crosshair;touch-action:none}.overlay{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;background:rgba(5,10,7,.74);padding:18px}.overlay[hidden]{display:none}.overlay h1{font-size:clamp(19px,3vw,34px);letter-spacing:.12em;margin:0 0 9px}.overlay p{max-width:440px;line-height:1.6;color:#a5b59b;font-size:13px;margin:0 auto 20px}.overlay button{padding:12px 20px;border:1px solid #a0b78c;letter-spacing:.15em;justify-self:center}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-top:1px solid var(--line)}.power{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;text-align:left;padding:10px 8px;min-width:0}.power .symbol{font-size:23px;opacity:.85}.power .name{display:block;font-size:12px;letter-spacing:.08em}.power small{display:block;font-size:10px;color:var(--dim);margin-top:4px}.power.ready{border-color:#849b73}.status{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--dim);padding:12px 0;line-height:1.5}.status strong{font-weight:normal;color:var(--ink)}.alert{color:var(--amber)!important}.help{font-size:11px;color:var(--dim);line-height:1.5}
@@ -133,9 +133,10 @@ body{background:radial-gradient(ellipse at 43% 38%,#16251a 0,#080f0a 55%,#040805
 @media(max-width:760px){.board{gap:0}.bodypanel{border-right:0;border-bottom:1px solid #354737}.panelhead{padding:8px 10px}.controls{padding:6px;gap:5px}.region{padding:6px 5px}.top{gap:8px}.overlay{backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-.overlay #assist{margin:0 auto 12px;padding:7px 14px;font-size:12px;letter-spacing:.08em;color:var(--dim)}
-.overlay #assist[aria-pressed="true"]{color:#f1dcae;border-color:#d7a358;background:#2c3420}
-.overlay #assist[hidden]{display:none}
+.overlay .toggles button{margin:0;padding:7px 14px;font-size:12px;letter-spacing:.08em;color:var(--dim)}
+.overlay .toggles button[aria-pressed="true"]{color:#f1dcae;border-color:#d7a358;background:#2c3420}
+.toggles{display:flex;gap:8px;justify-content:center;margin-bottom:12px}.toggles[hidden]{display:none}
+@media(max-width:760px){.toggles{gap:5px}.overlay .toggles button{font-size:10px;padding:7px 8px;letter-spacing:.02em}}
 @media(min-width:761px){.region-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:761px) and (max-width:1000px){.region-list{padding:8px 6px 10px}.region{font-size:10px;padding:7px 5px;gap:4px;letter-spacing:0}}
 </style>
@@ -143,7 +144,7 @@ body{background:radial-gradient(ellipse at 43% 38%,#16251a 0,#080f0a 55%,#040805
 <body>
 <main class="shell">
 <header class="top">
-<div class="brand">VIRUS ATTACK! <span class="version">v1.0<span class="leveltag" id="levelPhone"></span></span></div>
+<div class="brand">VIRUS ATTACK! <span class="version">v1.1<span class="leveltag" id="levelPhone"></span></span></div>
 <div class="stat"><div class="statline"><span>HEALTH</span><strong id="health">100%</strong></div><div class="track"><div class="fill" id="healthBar"></div></div></div>
 <div class="stat"><div class="statline"><span>INFECTION</span><strong id="infection">0%</strong></div><div class="track"><div class="fill" id="infectionBar"></div></div></div>
 <div><div class="statline"><span>SCORE<span class="leveltag" id="levelScore"></span></span></div><strong id="score" class="number">0000</strong></div>
@@ -152,7 +153,7 @@ body{background:radial-gradient(ellipse at 43% 38%,#16251a 0,#080f0a 55%,#040805
 <div class="board">
 <section class="panel bodypanel"><div class="panelhead"><strong>BODY OVERVIEW</strong><span id="hotCount">0 ALERTS</span></div><div class="mapframe"><canvas id="body" class="bodymap" width="496" height="860" aria-label="Interactive body map; use region buttons to select"></canvas></div><div class="region-list" id="regions"></div></section>
 <section class="panel scope"><div class="panelhead scopehead"><strong><span id="regionName">LUNGS</span> <small id="regionTrait"></small></strong><span id="localCount">0 VIR · 0 INF · 0 INC</span></div>
-<div class="field"><canvas id="field" width="900" height="560" aria-label="Microscopic battlefield. Click viruses or infected cells."></canvas><div class="overlay" id="overlay"><h1 id="overlayTitle">VIRUS DETECTED</h1><p id="overlayText">Select a region. Click drifting viruses and neutralize infected cells before they rupture. Outbreaks continue in other regions while you fight.</p><div class="report" id="report" hidden></div><div class="levels" id="levels" role="group" aria-label="Level"></div><button id="assist" hidden>AIM ASSIST: OFF</button><button id="action">BEGIN</button></div></div>
+<div class="field"><canvas id="field" width="900" height="560" aria-label="Microscopic battlefield. Click viruses or infected cells."></canvas><div class="overlay" id="overlay"><h1 id="overlayTitle">VIRUS DETECTED</h1><p id="overlayText">Select a region. Click drifting viruses and neutralize infected cells before they rupture. Outbreaks continue in other regions while you fight.</p><div class="report" id="report" hidden></div><div class="levels" id="levels" role="group" aria-label="Level"></div><div class="toggles" id="toggles" hidden><button id="assist">AIM ASSIST: OFF</button><button id="burst">BURST FIRE: OFF</button></div><button id="action">BEGIN</button></div></div>
 <div class="controls"><button class="power" id="soup"><span class="symbol">♨</span><span><span class="name">SOUP</span><small id="soupSub">Health boost · 2</small></span><kbd class="key">Q</kbd></button><button class="power" id="water"><span class="symbol">◉</span><span><span class="name">WATER</span><small id="waterSub">Slow spread · 2</small></span><kbd class="key">W</kbd></button><button class="power" id="rest"><span class="symbol">☾</span><span><span class="name">REST</span><small id="restSub">Regrow cells · 2</small></span><kbd class="key">E</kbd></button><button class="power" id="antibody"><span class="symbol">Y</span><span><span class="name">ANTIBODIES</span><small id="antibodySub">This region · 2</small></span><kbd class="key">R</kbd></button></div>
 </section></div>
 <footer class="status"><div><strong id="message">SYSTEM READY</strong></div><div>VIRUS <span style="color:#d77754">●</span> &nbsp; INFECTED <span style="color:#d7a358">●</span> &nbsp; INCUBATING <span style="color:#aa986d">◌</span></div></footer>
@@ -326,7 +327,7 @@ function heartbeatSound(dt){
  sound.heart(1-health/HEART_BELOW);beatAge=0;heartIn=.48+.72*health/HEART_BELOW;
 }
 function penalize(points){score=Math.max(0,score-points)}
-function award(points,p){score+=points;effects.push({zone:selected,x:p.x,y:p.y,amount:points,age:0,kind:"points",duration:.78})}
+function award(points,p,zi=selected){score+=points;effects.push({zone:zi,x:p.x,y:p.y,amount:points,age:0,kind:"points",duration:.78})}
 function containmentBonus(){
  // The quality reward cannot be farmed by deliberately creating infections.
  const preservation=stats.originalTotal?Math.round(1200*stats.originalSaved/stats.originalTotal):0;
@@ -342,7 +343,7 @@ function shed(z,c){const before=z.viruses.length;spawn(z,c.x,c.y,level().shed);f
 // Incubating cells are assigned once at the start. No external waves are spawned.
 function initialize(){
  zones=defs.map((d,i)=>createZone(d.name,traits[i]));selected=1;health=100;score=0;elapsed=0;slowed=0;quietFor=0;
- charges={soup:2,water:2,rest:2,antibody:2};effects=[];cursor=null;phase="ready";stats={originalTotal:3,originalSaved:0,secondary:0,ruptures:0,spills:0,neutralized:0,destroyed:0,shots:0,hits:0};heartIn=0;
+ charges={soup:2,water:2,rest:2,antibody:2};effects=[];bursts=[];cursor=null;phase="ready";stats={originalTotal:3,originalSaved:0,secondary:0,ruptures:0,spills:0,neutralized:0,destroyed:0,shots:0,hits:0};heartIn=0;
  let lung=zones[1],head=zones[0],seed=lung.cells[Math.floor(lung.cells.length/2)];
  infect(seed,true);infect(lung.cells[0],true);infect(head.cells[0],true);spawn(lung,seed.x+55,seed.y,4,true,["standard","standard","standard","splitter"]);spawn(head,W*.65,H*.25,2,true,["standard","cloaked"]);
  // Six pre-existing latent sites per region. The continuously skewed
@@ -361,16 +362,23 @@ function initialize(){
  setMessage("SYSTEM READY",0);
  showOverlay("VIRUS DETECTED","Click viruses and hit amber cells three times before they rupture. Dashed rings are incubating sites: monitor all regions until every infection is contained.","BEGIN");showLevels();updateUI();
 }
-function showOverlay(title,txt,btn){$("overlayTitle").textContent=title;$("overlayText").textContent=txt;$("action").textContent=btn;$("overlay").hidden=false;$("report").hidden=true;$("levels").hidden=true;$("assist").hidden=true;field.parentElement?.classList.toggle("reporting",false);field.parentElement?.classList.toggle("choosing",false);sound.hum(false)}
+function showOverlay(title,txt,btn){$("overlayTitle").textContent=title;$("overlayText").textContent=txt;$("action").textContent=btn;$("overlay").hidden=false;$("report").hidden=true;$("levels").hidden=true;$("toggles").hidden=true;field.parentElement?.classList.toggle("reporting",false);field.parentElement?.classList.toggle("choosing",false);sound.hum(false)}
 const levelButtons=Object.entries(LEVELS).map(([key,l])=>{const b=document.createElement("button");b.innerHTML=l.name.toUpperCase()+"<small>"+l.note+"</small>";b.addEventListener("click",()=>setLevel(key));$("levels").appendChild(b);return [key,b]});
 // Aim assist widens the hit areas. It is off unless the player turns it on.
 const AIM={normal:{virus:12,cell:6},assisted:{virus:24,cell:14}};
 let assist=store.get("assist")==="1";
-function showAssist(){$("assist").hidden=false;$("assist").textContent="AIM ASSIST: "+(assist?"ON":"OFF");$("assist").setAttribute("aria-pressed",String(assist));$("assist").title="Counts near misses as hits"}
-function showLevels(){showAssist();$("levels").hidden=false;field.parentElement?.classList.toggle("choosing",true);for(const [key,b] of levelButtons)b.setAttribute("aria-pressed",String(key===levelKey))}
+// Burst fire turns one click into three quick shots at the same target.
+const BURST={shots:3,gap:.1,reach:34};
+let burst=store.get("burst")==="1",bursts=[];
+function showToggles(){
+ $("toggles").hidden=false;
+ for(const [id,name,on,tip] of [["assist","AIM ASSIST",assist,"Counts near misses as hits"],["burst","BURST FIRE",burst,"One click fires three quick shots"]]){$(id).textContent=name+": "+(on?"ON":"OFF");$(id).setAttribute("aria-pressed",String(on));$(id).title=tip}
+}
+function showLevels(){showToggles();$("levels").hidden=false;field.parentElement?.classList.toggle("choosing",true);for(const [key,b] of levelButtons)b.setAttribute("aria-pressed",String(key===levelKey))}
 // The level can change only before a round starts.
 function setLevel(key){if(phase!=="ready")return;levelKey=key;store.set("level",key);initialize()}
-$("assist").onclick=()=>{if(phase!=="ready")return;assist=!assist;store.set("assist",assist?"1":"0");showAssist()};
+$("assist").onclick=()=>{if(phase!=="ready")return;assist=!assist;store.set("assist",assist?"1":"0");showToggles()};
+$("burst").onclick=()=>{if(phase!=="ready")return;burst=!burst;store.set("burst",burst?"1":"0");showToggles()};
 // End-of-round summary. It only reads the round's figures; it never changes the score.
 function showReport(){
  endedAt=performance.now();
@@ -379,7 +387,7 @@ function showReport(){
  const rows=zones.map((z,i)=>`<tr${i===worst?' class="worst"':""}><td>${z.name.toUpperCase()}${i===worst?" · WORST HIT":""}</td><td>${z.saved}</td><td>${z.ruptures}</td></tr>`).join("");
  const secs=Math.floor(elapsed),time=Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0"),accuracy=stats.shots?Math.round(100*stats.hits/stats.shots)+"%":"—";
  const used=[["Soup","soup"],["Water","water"],["Rest","rest"],["Antibodies","antibody"]].map(([n,k])=>n+" "+(2-charges[k])).join(" · ");
- $("report").innerHTML=`<table><thead><tr><th>REGION</th><th>CELLS SAVED</th><th>RUPTURES</th></tr></thead><tbody>${rows}</tbody></table><div>Level ${level().name} · Accuracy ${accuracy} · Time ${time} · Best on ${level().name} ${best}${assist?" · Aim assist on":""}</div><div>Used: ${used}</div>`;
+ $("report").innerHTML=`<table><thead><tr><th>REGION</th><th>CELLS SAVED</th><th>RUPTURES</th></tr></thead><tbody>${rows}</tbody></table><div>Level ${level().name} · Accuracy ${accuracy} · Time ${time} · Best on ${level().name} ${best}${assist?" · Aim assist on":""}${burst?" · Burst fire on":""}</div><div>Used: ${used}</div>`;
  $("report").hidden=false;field.parentElement?.classList.toggle("reporting",true);
 }
 function start(){phase="running";field.parentElement?.classList.toggle("choosing",false);sound.unlock();sound.hum(true);$("overlay").hidden=true;setMessage("CONTAIN THE OUTBREAK",3);updateUI()}
@@ -394,6 +402,7 @@ function updateUI(){
 }
 const regionButtons=defs.map((d,i)=>{let b=document.createElement("button");b.className="region";b.innerHTML='<span class="dot"></span><span><kbd class="key">'+(i+1)+'</kbd>'+d.name.toUpperCase()+'</span><span class="count"></span>';b.addEventListener("click",()=>select(i));$("regions").appendChild(b);return b});
 function tick(dt){
+ fireBursts(dt);
  elapsed+=dt;slowed=Math.max(0,slowed-dt);if(messageTime>0&&(messageTime-=dt)<=0)message="";
  let rate=slowed>0?.40:1;const beat=heartbeat();
  for(let zi=0;zi<zones.length;zi++){
@@ -481,18 +490,15 @@ function targetAt(z,p,margin){
  const v=z.viruses.filter(v=>dist(v,p)<=v.r+margin.virus).sort(near)[0];
  return {v,c:v?undefined:z.cells.filter(c=>c.state==="infected"&&dist(c,p)<=c.r+margin.cell).sort(near)[0]};
 }
-function attack(p){
- if(phase!=="running")return;stats.shots++;
- const z=zones[selected];let {v,c}=targetAt(z,p,AIM.normal);
- // An accurate shot always counts as aimed; the wider areas only catch misses.
- if(!v&&!c&&assist)({v,c}=targetAt(z,p,AIM.assisted));
- if(v){
-  z.viruses.splice(z.viruses.indexOf(v),1);if(v.kind==="splitter")split(z,v);stats.destroyed++;stats.hits++;sound.pop();award(v.original?15:5,v);
-  effects.push({zone:selected,x:v.x,y:v.y,r:14,age:0,color:"#e9f5ca",kind:"virus",duration:.48});updateUI();return
- }
- if(c){
-  c.hits++;stats.hits++;sound.tap();let points=2;
-  effects.push({zone:selected,x:p.x,y:p.y,r:18,age:0,color:"#f1cc8f",kind:"hit",duration:.38});
+function hitVirus(zi,v){
+ const z=zones[zi];
+  z.viruses.splice(z.viruses.indexOf(v),1);if(v.kind==="splitter")split(z,v);stats.destroyed++;sound.pop();award(v.original?15:5,v,zi);
+  effects.push({zone:zi,x:v.x,y:v.y,r:14,age:0,color:"#e9f5ca",kind:"virus",duration:.48});updateUI()
+}
+function hitCell(zi,c,p){
+ const z=zones[zi];
+  c.hits++;sound.tap();let points=2;
+  effects.push({zone:zi,x:p.x,y:p.y,r:18,age:0,color:"#f1cc8f",kind:"hit",duration:.38});
   if(c.hits>=3){
    // Saving an original site quickly is worth more than cleaning up secondary
    // infections. A reinfected cell cannot earn an original-site bonus again.
@@ -500,10 +506,32 @@ function attack(p){
    if(c.original){points+=60+Math.round(120*speed*speed*speed);stats.originalSaved++}
    else points+=12+Math.round(10*speed);
    points=Math.round(points*z.trait.value);
-   stats.neutralized++;z.saved++;c.state="healthy";c.age=0;c.hits=0;c.original=false;effects.push({zone:selected,x:c.x,y:c.y,r:c.r,age:0,color:"#ccebc6",kind:"cure",duration:.7});setMessage("CELL NEUTRALIZED")
+   stats.neutralized++;z.saved++;c.state="healthy";c.age=0;c.hits=0;c.original=false;effects.push({zone:zi,x:c.x,y:c.y,r:c.r,age:0,color:"#ccebc6",kind:"cure",duration:.7});setMessage("CELL NEUTRALIZED")
   }
-  award(points,p);updateUI()
+  award(points,p,zi);updateUI()
+}
+function attack(p){
+ if(phase!=="running")return;stats.shots++;
+ const z=zones[selected];let {v,c}=targetAt(z,p,AIM.normal);
+ // An accurate shot always counts as aimed; the wider areas only catch misses.
+ if(!v&&!c&&assist)({v,c}=targetAt(z,p,AIM.assisted));
+ if(!v&&!c)return;
+ stats.hits++;
+ if(burst)bursts.push({zi:selected,cell:c,p,at:v&&{x:v.x,y:v.y},left:BURST.shots-1,wait:BURST.gap});
+ if(v)hitVirus(selected,v);else hitCell(selected,c,p);
+}
+// Follow-up shots stay on the cell that was clicked. After a virus they take
+// only viruses right beside it. Shots with nothing left to hit are dropped.
+function fireBursts(dt){
+ for(const b of bursts){
+  b.wait-=dt;
+  while(b.left>0&&b.wait<=1e-9){
+   b.left--;b.wait+=BURST.gap;
+   if(b.cell){if(b.cell.state==="infected"&&b.cell.hits>0)hitCell(b.zi,b.cell,b.p);else b.left=0}
+   else{const v=zones[b.zi].viruses.filter(v=>dist(v,b.at)<=BURST.reach).sort((m,n)=>dist(m,b.at)-dist(n,b.at))[0];if(v)hitVirus(b.zi,v)}
+  }
  }
+ bursts=bursts.filter(b=>b.left>0);
 }
 function point(e,el,w,h){let r=el.getBoundingClientRect();return{x:(e.clientX-r.left)*w/r.width,y:(e.clientY-r.top)*h/r.height}}
 field.addEventListener("pointermove",e=>{cursor=point(e,field,W,H)});field.addEventListener("pointerleave",()=>cursor=null);field.addEventListener("pointerdown",e=>{e.preventDefault();attack(point(e,field,W,H))});

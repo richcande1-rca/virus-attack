@@ -2,6 +2,12 @@
 
 An original arcade clicker in which the player contains spreading infections across a stylized body map and live microscopic scopes.
 
+## v1.1 — Burst fire
+
+- Optional burst fire, switched on from the start screen and off by default. One click, or one press of Z, fires three quick shots at the target, so an infected cell takes one click instead of three.
+- A burst stays locked on the cell that was clicked. After a virus, the remaining shots take only viruses right beside it, such as the halves of a splitter. Accuracy counts a burst as one shot, and the case report notes rounds that used it.
+- Scoring, difficulty and default firing are unchanged.
+
 ## v1.0
 
 - Z now does whatever a click would do at the pointer: fire in the scope, choose a region on the body map, or press any button. A shot fired just as a round ends cannot skip the case report.

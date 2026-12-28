@@ -152,6 +152,19 @@ return {api:window.testAPI,$:document.getElementById.bind(document),window,math,
  t.setHealth(.0001);t.tick(1);assert($('report').innerHTML.includes('Aim assist on'));performance.now=real;
  console.log('v1.0 checks PASS: Z presses buttons and the body map, cannot skip the report, aim assist off by default, locked during play, accurate shots first, remembered and reported.');
 }
+{
+ const saved={},{api:t,$}=build(12,saved);const V=(x,y,kind='standard')=>({x,y,vx:0,vy:0,r:9,angle:0,life:0,grace:99,original:false,kind});
+ const clean=()=>{for(const z of t.zones()){z.viruses=[];for(const c of z.cells)c.state=c.state==='latent'?'latent':'healthy'}};const run=n=>{for(let i=0;i<n;i++)t.tick(.02)};
+ const sick=(z,i)=>{const c=z.cells.filter(c=>c.state==='healthy')[i];t.infect(c);return c};
+ $('action').onclick();clean();const z0=t.zones()[4];t.select(4);let c=sick(z0,0);t.attack(c);run(30);assert.equal(c.hits,1);
+ $('burst').onclick();assert.equal(saved['virus-attack-burst'],undefined);$('reset').onclick();$('burst').onclick();assert.equal(saved['virus-attack-burst'],'1');$('action').onclick();clean();
+ t.select(4);const z=t.zones()[4];c=sick(z,0);const d=sick(z,1);const s=t.score();t.attack(c);assert.equal(c.hits,1);t.select(0);
+ $('pause').onclick();run(0);assert.equal(c.hits,1);$('action').onclick();run(6);assert.equal(c.hits,2);run(6);assert.equal(c.state,'healthy');assert.equal(z.saved,1);assert.equal(d.hits,0);assert.equal(t.stats().shots,1);assert.equal(t.stats().hits,1);assert(t.score()>s);
+ clean();t.select(3);const y=t.zones()[3];y.viruses=[V(300,200,'splitter'),V(420,200)];t.attack({x:300,y:200});assert.equal(y.viruses.length,3);run(16);assert.equal(y.viruses.length,1);assert.equal(y.viruses[0].x,420);assert.equal(t.stats().shots,2);assert.equal(t.stats().hits,2);
+ t.attack({x:-90,y:-90});run(16);assert.equal(y.viruses.length,1);assert.equal(t.stats().shots,3);
+ t.setHealth(.0001);t.tick(1);assert($('report').innerHTML.includes('Accuracy 67%'));assert($('report').innerHTML.includes('Burst fire on'));
+ console.log('Burst checks PASS: off by default, locked during play, one click cures a cell even after changing region, splitter halves, nothing else hit, holds on pause, accuracy, report.');
+}
 function run(seed,cps,delay,aim,remedies){
  const {api:t,$,math}=build(seed);$('action').onclick();let next=delay,step=.1,idle=0;
  while(t.phase()==='running'&&t.elapsed()<300){
